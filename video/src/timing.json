@@ -1,0 +1,159 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "Puck",
+  "hasMusic": true,
+  "musicFile": "generated/bg-music.mp3",
+  "hasMetaVideo": true,
+  "metaVideoFile": "generated/meta-flow-clip.mp4",
+  "metaVideoDurationSec": 7.85,
+  "totalFrames": 2112,
+  "totalSeconds": 70.4,
+  "beats": [
+    {
+      "id": "beat-1",
+      "title": "The 11-Bucket Problem",
+      "startFrame": 0,
+      "durationFrames": 288,
+      "audioStartFrame": 9,
+      "audioFrames": 263,
+      "audioSec": 8.737,
+      "audioFile": "generated/beat-1.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "If you pay for Google AI, you don't have one usage limit."
+        },
+        {
+          "atRatio": 0.42,
+          "text": "You have eleven — all resetting on different timers."
+        },
+        {
+          "atRatio": 0.76,
+          "text": "It's way too easy to lose track."
+        }
+      ]
+    },
+    {
+      "id": "beat-2",
+      "title": "One Calm Glance + 1-Click Credit Claim",
+      "startFrame": 288,
+      "durationFrames": 485,
+      "audioStartFrame": 8,
+      "audioFrames": 461,
+      "audioSec": 15.35,
+      "audioFile": "generated/beat-2.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "So I built PoolDeck — a free, local dashboard"
+        },
+        {
+          "atRatio": 0.26,
+          "text": "putting your whole Google AI plan in one calm view."
+        },
+        {
+          "atRatio": 0.52,
+          "text": "Every live gauge, every reset timer —"
+        },
+        {
+          "atRatio": 0.68,
+          "text": "plus a 1-click link to claim monthly credits you might not even know you had."
+        }
+      ]
+    },
+    {
+      "id": "beat-3",
+      "title": "Q1: Instant Task Router",
+      "startFrame": 773,
+      "durationFrames": 368,
+      "audioStartFrame": 9,
+      "audioFrames": 338,
+      "audioSec": 11.245,
+      "audioFile": "generated/beat-3.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "Not sure which tool to open? Just type what you're doing —"
+        },
+        {
+          "atRatio": 0.34,
+          "text": "like \"generate game icons.\""
+        },
+        {
+          "atRatio": 0.56,
+          "text": "PoolDeck points you to Google Flow — saving your 5-hour Gemini window."
+        }
+      ]
+    },
+    {
+      "id": "beat-4",
+      "title": "Q2: Cold Pool Coach",
+      "startFrame": 1141,
+      "durationFrames": 401,
+      "audioStartFrame": 9,
+      "audioFrames": 375,
+      "audioSec": 12.488,
+      "audioFile": "generated/beat-4.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "Click any pool you're barely using and ask Gemini:"
+        },
+        {
+          "atRatio": 0.32,
+          "text": "\"What can I use these credits for on my project?\""
+        },
+        {
+          "atRatio": 0.64,
+          "text": "It reads your real balances — like using Flow to make a launch video."
+        }
+      ]
+    },
+    {
+      "id": "beat-5",
+      "title": "Meta Flow Punchline",
+      "startFrame": 1542,
+      "durationFrames": 233,
+      "audioStartFrame": 8,
+      "audioFrames": 146,
+      "audioSec": 4.865,
+      "audioFile": "generated/beat-5.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "Wait… that's actually not a bad idea."
+        },
+        {
+          "atRatio": 0.48,
+          "text": "In fact, that's how we made this shot right here."
+        }
+      ]
+    },
+    {
+      "id": "beat-6",
+      "title": "Phone Sync & Open Source CTA",
+      "startFrame": 1775,
+      "durationFrames": 337,
+      "audioStartFrame": 8,
+      "audioFrames": 276,
+      "audioSec": 9.177,
+      "audioFile": "generated/beat-6.wav",
+      "captions": [
+        {
+          "atRatio": 0,
+          "text": "Sync PC to phone with a QR code or private Google Drive."
+        },
+        {
+          "atRatio": 0.42,
+          "text": "No servers, no tracking — free and open source."
+        },
+        {
+          "atRatio": 0.76,
+          "text": "Try PoolDeck at helm.fulcrumstudios.dev"
+        }
+      ]
+    }
+  ]
+}

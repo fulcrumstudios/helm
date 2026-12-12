@@ -1,0 +1,17 @@
+{
+  "name": "helm-site",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "helm.fulcrumstudios.dev", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

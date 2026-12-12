@@ -1,0 +1,20 @@
+{
+  "name": "Helm — Personal AI Command Center",
+  "short_name": "Helm",
+  "description": "100% client-side AI command center steering your Google AI, OpenAI Codex, and Anthropic Claude subscriptions, Next Moves project prompts, and adaptive cross-lab workflows.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
+  "orientation": "any",
+  "categories": ["productivity", "utilities", "developer"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

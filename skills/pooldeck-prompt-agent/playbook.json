@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "maxBytes": 6144,
+  "scoringWeights": {
+    "projectImpact": 0.3,
+    "evidenceStrength": 0.25,
+    "agentSuitability": 0.15,
+    "capacityOpportunity": 0.15,
+    "learnedPreference": 0.1,
+    "novelty": 0.05
+  },
+  "explorationFloor": 0.2,
+  "cooldownDays": {
+    "snoozed": 3,
+    "completed": 7,
+    "dismissedBadTiming": 3,
+    "dismissedDefault": 14
+  },
+  "archetypes": {
+    "regression_tests": {
+      "label": "Regression Tests",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["codex_astra", "antigravity_claude", "antigravity_gemini", "claude_code", "gemini_cli"],
+      "trigger": "code_without_tests"
+    },
+    "fresh_perspective_review": {
+      "label": "Fresh Perspective",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["codex_astra", "antigravity_claude", "claude_code", "antigravity_gemini"],
+      "trigger": "subsystem_concentration"
+    },
+    "ux_finishing_touches": {
+      "label": "Finishing Touches",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["antigravity_gemini", "codex_astra", "antigravity_claude"],
+      "trigger": "visual_flow_opportunity"
+    },
+    "flow_video_visuals": {
+      "label": "Flow Video & Visuals",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["google_flow", "cloud_api"],
+      "trigger": "visual_flow_opportunity",
+      "requiresPublicFacing": true,
+      "exploration": true
+    },
+    "scoped_cleanup": {
+      "label": "Scoped Cleanup",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["codex_astra", "antigravity_gemini", "gemini_cli", "claude_code"],
+      "trigger": "dirty_working_tree|todo_hotspot"
+    },
+    "wip_branch_rescue": {
+      "label": "WIP Branch Rescue",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["antigravity_claude", "codex_astra", "antigravity_gemini", "claude_code"],
+      "trigger": "stale_wip_branch",
+      "exploration": true
+    },
+    "docs_launch_polish": {
+      "label": "Docs & Launch",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["antigravity_gemini", "gemini_cli", "codex_astra", "gemini_app"],
+      "trigger": "interface_docs_drift"
+    },
+    "notebooklm_briefing": {
+      "label": "Architecture Brief",
+      "defaultWeight": 1.0,
+      "preferredTargets": ["notebooklm", "gemini_app", "cloud_api"],
+      "trigger": "recent_release_polish|github_repo_momentum",
+      "exploration": true
+    }
+  }
+}

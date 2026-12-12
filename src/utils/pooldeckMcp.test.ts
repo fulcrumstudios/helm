@@ -1,0 +1,179 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import readline from 'node:readline';
+import { describe, expect, it } from 'vitest';
+
+class StdioMcpHarness {
+  private child;
+  private pending = new Map<number, (msg: Record<string, unknown>) => void>();
+  private nextId = 1;
+
+  constructor(stateFile: string) {
+    this.child = spawn(process.execPath, [path.resolve('scripts/pooldeck-mcp.mjs')], {
+      env: {
+        ...process.env,
+        POOLDECK_STATE_FILE: stateFile,
+        POOLDECK_DISABLE_LIVE_AGY: '1',
+      },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+
+    const rl = readline.createInterface({ input: this.child.stdout });
+    rl.on('line', (line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      const parsed = JSON.parse(trimmed) as { id?: number } & Record<string, unknown>;
+      if (typeof parsed.id === 'number') {
+        const resolver = this.pending.get(parsed.id);
+        if (resolver) {
+          this.pending.delete(parsed.id);
+          resolver(parsed);
+        }
+      }
+    });
+  }
+
+  request(method: string, params?: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`MCP request timed out: ${method}`));
+      }, 6000);
+      this.pending.set(id, (msg) => {
+        clearTimeout(timer);
+        resolve(msg);
+      });
+      this.child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`);
+    });
+  }
+
+  async close(): Promise<void> {
+    this.child.stdin.end();
+    this.child.kill();
+  }
+}
+
+describe('pooldeck-mcp stdio server & telemetry store', () => {
+  it('handles initialize, tools/list, routing, depletion-flag failover, recipes, reminders, and secret scrubbing', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pooldeck-mcp-test-'));
+    const stateFile = path.join(tmpDir, 'live-state.json');
+
+    // Seed initial telemetry state with active Cloud balance + Flow credits + an injected secret to verify scrubbing
+    await fs.writeFile(
+      stateFile,
+      JSON.stringify({
+        schemaVersion: 2,
+        selectedTier: 'ai_ultra_20x',
+        billingDayOfMonth: 15,
+        creditVault: {
+          activeBalanceUsd: 100,
+          unclaimedUsd: 100,
+          expiringSoonUsd: 25,
+          currentMonthClaimed: false,
+        },
+        pools: {
+          'google-flow': { used: 10, limit: 25050, unit: 'credits', metering: 'numeric_credits' },
+          'gemini-app': { primaryRemainingPct: 95, weeklyRemainingPct: 95, metering: 'dual_percent' },
+        },
+        poolFlags: {},
+        agentLogs: [],
+      }),
+      'utf8'
+    );
+
+    const mcp = new StdioMcpHarness(stateFile);
+    try {
+      const initResp = await mcp.request('initialize', { protocolVersion: '2024-11-05' });
+      const initResult = initResp.result as { serverInfo: { name: string } };
+      expect(initResult.serverInfo.name).toBe('pooldeck-mcp');
+
+      const toolsResp = await mcp.request('tools/list');
+      const tools = (toolsResp.result as { tools: Array<{ name: string }> }).tools;
+      expect(tools.map((t) => t.name)).toEqual([
+        'pooldeck_status',
+        'pooldeck_route_task',
+        'pooldeck_log_usage',
+        'pooldeck_workflow_recipe',
+        'pooldeck_claim_reminders',
+        'pooldeck_project_signals',
+        'pooldeck_next_moves',
+        'pooldeck_record_card_outcome',
+        'pooldeck_meta_review',
+        'pooldeck_council_brief',
+        'pooldeck_save_workflow_update',
+      ]);
+
+      // 1. Before flagging cloud-credits depleted, TTS/voiceover routes to cloud-credits
+      const routeBefore = await mcp.request('tools/call', {
+        name: 'pooldeck_route_task',
+        arguments: { task: 'generate TTS voiceover and music soundtrack' },
+      });
+      const routeBeforeJson = JSON.parse(
+        ((routeBefore.result as { content: Array<{ text: string }> }).content[0] ?? {}).text
+      );
+      expect(routeBeforeJson.best.poolId).toBe('cloud-credits');
+
+      // 2. Agent hits 402 prepayment depleted and logs a flag (including a fake API key string to verify scrubbing!)
+      const logResp = await mcp.request('tools/call', {
+        name: 'pooldeck_log_usage',
+        arguments: {
+          poolId: 'cloud-credits',
+          label: '402 prepayment credits depleted for AIzaSyFakeKey12345678901234567890',
+          flagDepleted: true,
+        },
+      });
+      const logJson = JSON.parse(
+        ((logResp.result as { content: Array<{ text: string }> }).content[0] ?? {}).text
+      );
+      expect(logJson.ok).toBe(true);
+      expect(logJson.activeFlag.depleted).toBe(true);
+      expect(logJson.activeFlag.note).toContain('[REDACTED_API_KEY]');
+      expect(logJson.activeFlag.note).not.toContain('AIzaSyFakeKey');
+
+      // 3. Re-routing TTS/music now automatically skips cloud-credits and picks gemini-app!
+      const routeAfter = await mcp.request('tools/call', {
+        name: 'pooldeck_route_task',
+        arguments: { task: 'generate TTS voiceover and music soundtrack' },
+      });
+      const routeAfterJson = JSON.parse(
+        ((routeAfter.result as { content: Array<{ text: string }> }).content[0] ?? {}).text
+      );
+      expect(routeAfterJson.best.poolId).toBe('gemini-app');
+      expect(routeAfterJson.skipped.some((s: { poolId: string }) => s.poolId === 'cloud-credits')).toBe(true);
+
+      // 4. Launch Video recipe automatically reroutes Step 3 off depleted cloud-credits
+      const recipeResp = await mcp.request('tools/call', {
+        name: 'pooldeck_workflow_recipe',
+        arguments: { recipeId: 'launch_video', projectName: 'PoolDeck' },
+      });
+      const recipeJson = JSON.parse(
+        ((recipeResp.result as { content: Array<{ text: string }> }).content[0] ?? {}).text
+      );
+      const step3 = recipeJson.steps.find((s: { step: number }) => s.step === 3);
+      expect(step3.poolId).toBe('gemini-app');
+      expect(step3.reroutedFrom?.poolId).toBe('cloud-credits');
+
+      // 5. Claim reminders reports unclaimed + expiring Cloud credits
+      const remindersResp = await mcp.request('tools/call', {
+        name: 'pooldeck_claim_reminders',
+        arguments: {},
+      });
+      const remindersJson = JSON.parse(
+        ((remindersResp.result as { content: Array<{ text: string }> }).content[0] ?? {}).text
+      );
+      expect(remindersJson.reminderCount).toBeGreaterThanOrEqual(2);
+
+      // 6. Resource reads work cleanly
+      const resResp = await mcp.request('resources/read', { uri: 'pooldeck://recipes' });
+      const resContents = (resResp.result as { contents: Array<{ text: string }> }).contents;
+      const recipesMeta = JSON.parse(resContents[0].text);
+      expect(recipesMeta.recipes.length).toBeGreaterThanOrEqual(5);
+    } finally {
+      await mcp.close();
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+});

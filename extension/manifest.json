@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Helm Live Companion",
+  "short_name": "Helm",
+  "version": "2.2.0",
+  "description": "Read-only live usage observer and toolbar mini-HUD for Helm (formerly PoolDeck) — syncs Google Flow, AI Studio Billing, Gemini App, Jules, NotebookLM, plus optional Claude.ai and ChatGPT/Codex usage pages with zero backend.",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": [
+    "https://flow.google.com/*",
+    "https://labs.google/*",
+    "https://aistudio.google.com/*",
+    "https://gemini.google.com/*",
+    "https://jules.google/*",
+    "https://jules.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://helm.fulcrumstudios.dev/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Helm — Multi-Lab AI Pool HUD",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flow.google.com/*",
+        "https://labs.google/*",
+        "https://aistudio.google.com/*",
+        "https://gemini.google.com/*",
+        "https://jules.google/*",
+        "https://jules.google.com/*",
+        "https://notebooklm.google.com/*"
+      ],
+      "js": ["content-observer.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://helm.fulcrumstudios.dev/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["pooldeck-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

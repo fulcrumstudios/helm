@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "quickIntents": [
+    {
+      "id": "intent-icons",
+      "label": "Generate UI / images",
+      "query": "generate game icons and images"
+    },
+    {
+      "id": "intent-tests",
+      "label": "Write tests / PRs",
+      "query": "write unit tests and bugfix PRs"
+    },
+    {
+      "id": "intent-review",
+      "label": "Code review / refactor",
+      "query": "code review and refactor architecture"
+    },
+    {
+      "id": "intent-video",
+      "label": "Make a video / trailer",
+      "query": "make a video trailer clip"
+    }
+  ],
+  "rules": [
+    {
+      "id": "images",
+      "label": "Image, Icon & Asset Generation",
+      "keywords": [
+        "icon",
+        "icons",
+        "image",
+        "images",
+        "sprite",
+        "sprites",
+        "logo",
+        "banner",
+        "mockup",
+        "art",
+        "illustration",
+        "thumbnail",
+        "photo",
+        "draw",
+        "poster",
+        "ui asset"
+      ],
+      "candidates": [
+        {
+          "poolId": "google-flow",
+          "toolHint": "Nano Banana 3 Studio & Whisk",
+          "basePriority": 92,
+          "reasonPattern": "Uses your monthly Flow credits ({{status}}{{extraComma}}) instead of burning your 5-hour Gemini App chat pool."
+        },
+        {
+          "poolId": "cloud-credits",
+          "toolHint": "Nano Banana 2.1 / Gemini Image API",
+          "basePriority": 80,
+          "reasonPattern": "Best for repeatable batch sprite/icon scripts via API ({{status}}) without touching consumer 5h caps."
+        },
+        {
+          "poolId": "gemini-app",
+          "toolHint": "Gemini App · Nano Banana 3",
+          "basePriority": 68,
+          "reasonPattern": "Fastest for 1-off in-chat iterations ({{status}}), though heavy batches drain your 5h window quickly."
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Video Clips & Launch Trailers",
+      "keywords": [
+        "video",
+        "trailer",
+        "clip",
+        "cinema",
+        "filmmaking",
+        "animation",
+        "4k",
+        "upscale",
+        "reel"
+      ],
+      "candidates": [
+        {
+          "poolId": "google-flow",
+          "toolHint": "Google Flow · Veo & 4K Upscale",
+          "basePriority": 95,
+          "reasonPattern": "Dedicated monthly creative credits ({{status}}{{extraComma}}) — resets on billing day so burn here first!"
+        },
+        {
+          "poolId": "cloud-credits",
+          "toolHint": "Gemini / Vertex Veo API",
+          "basePriority": 78,
+          "reasonPattern": "Great for automated video pipelines using stacking 12-month Cloud credits ({{status}})."
+        },
+        {
+          "poolId": "notebooklm",
+          "toolHint": "NotebookLM Cinematic Video Overviews",
+          "basePriority": 72,
+          "reasonPattern": "Ideal for narrated explainer videos grounded in your docs ({{status}}) on NotebookLM's separate pool."
+        },
+        {
+          "poolId": "gemini-app",
+          "toolHint": "Gemini App In-Chat Veo",
+          "basePriority": 58,
+          "reasonPattern": "Quick in-chat clips ({{status}}), but consumes a large chunk of your 5h chat allowance."
+        }
+      ]
+    },
+    {
+      "id": "tests_prs",
+      "label": "Unit Tests, Bugfixes & Async PRs",
+      "keywords": [
+        "test",
+        "tests",
+        "unit test",
+        "pr",
+        "prs",
+        "bugfix",
+        "bug",
+        "lint",
+        "dependency",
+        "cleanup",
+        "async",
+        "github issue"
+      ],
+      "candidates": [
+        {
+          "poolId": "jules",
+          "toolHint": "Jules Autonomous GitHub Agent",
+          "basePriority": 94,
+          "reasonPattern": "Separate rolling 24h task pool ({{status}}) — queues parallel GitHub PRs without spending a single percent of Antigravity!"
+        },
+        {
+          "poolId": "antigravity-partner",
+          "toolHint": "Antigravity · Claude Sonnet 5.5",
+          "basePriority": 84,
+          "reasonPattern": "Independent partner-model pool ({{status}}) — great interactive fallback while preserving AGY Gemini weekly headroom."
+        },
+        {
+          "poolId": "antigravity",
+          "toolHint": "Antigravity · Gemini 4 Hydrogen",
+          "basePriority": 76,
+          "reasonPattern": "Interactive local testing & debugging ({{status}}) when you need browser or live terminal verification."
+        }
+      ]
+    },
+    {
+      "id": "coding_review",
+      "label": "Coding, Refactoring & Architecture Review",
+      "keywords": [
+        "refactor",
+        "code",
+        "coding",
+        "review",
+        "audit",
+        "architecture",
+        "debug",
+        "feature",
+        "build",
+        "implement",
+        "typescript",
+        "react",
+        "python"
+      ],
+      "candidates": [
+        {
+          "poolId": "antigravity-partner",
+          "toolHint": "Antigravity · Claude Opus / Sonnet 5.5",
+          "basePriority": 86,
+          "reasonPattern": "Dedicated Antigravity Claude & GPT pool ({{status}}) — keeps your AGY Gemini weekly ceiling fresh!"
+        },
+        {
+          "poolId": "antigravity",
+          "toolHint": "Antigravity · Gemini 4 Neon / Hydrogen",
+          "basePriority": 85,
+          "reasonPattern": "Primary agentic multi-file coding & live browser verification ({{status}})."
+        },
+        {
+          "poolId": "gemini-cli",
+          "toolHint": "Gemini CLI & Code Assist",
+          "basePriority": 74,
+          "reasonPattern": "Separate daily UTC request cap ({{status}}) for quick terminal edits and shell explanations."
+        },
+        {
+          "poolId": "gemini-app",
+          "toolHint": "Gemini App (1M Context)",
+          "basePriority": 70,
+          "reasonPattern": "Best for upfront architecture specs & conceptual Q&A ({{status}}) before opening Antigravity."
+        }
+      ]
+    },
+    {
+      "id": "research_docs",
+      "label": "Research, Docs, PDFs & Audio Summaries",
+      "keywords": [
+        "research",
+        "docs",
+        "pdf",
+        "paper",
+        "summarize",
+        "summary",
+        "study",
+        "podcast",
+        "audio",
+        "notebook",
+        "learn",
+        "competitor"
+      ],
+      "candidates": [
+        {
+          "poolId": "notebooklm",
+          "toolHint": "NotebookLM Sources & Audio Overviews",
+          "basePriority": 92,
+          "reasonPattern": "Separate NotebookLM compute pool ({{status}}) built for 300–600 grounded docs, specs, and Audio/Video Overviews."
+        },
+        {
+          "poolId": "gemini-app",
+          "toolHint": "Gemini App · Deep Research",
+          "basePriority": 84,
+          "reasonPattern": "Best for live recursive web discovery ({{status}}) on an individual 5h pool."
+        }
+      ]
+    },
+    {
+      "id": "batch_api",
+      "label": "Scripts, Batch Processing, TTS, Music & Evals",
+      "keywords": [
+        "script",
+        "batch",
+        "eval",
+        "evals",
+        "benchmark",
+        "api",
+        "tts",
+        "voice",
+        "voiceover",
+        "music",
+        "soundtrack",
+        "bulk",
+        "automate",
+        "pipeline"
+      ],
+      "candidates": [
+        {
+          "poolId": "cloud-credits",
+          "toolHint": "AI Studio / Gemini 4 API (12-mo Credits)",
+          "basePriority": 96,
+          "reasonPattern": "Zero 5-hour consumer walls ({{status}}{{extraDot}}) — ideal for scripted batch runs, TTS, and eval harnesses."
+        },
+        {
+          "poolId": "gemini-app",
+          "toolHint": "Gemini App (Lyria Music & Web Speech fallback)",
+          "basePriority": 76,
+          "reasonPattern": "Zero-cost consumer fallback ({{status}}) for Lyria music tracks & interactive speech when Cloud API credits are depleted."
+        },
+        {
+          "poolId": "gemini-cli",
+          "toolHint": "Gemini CLI (Daily UTC Pool)",
+          "basePriority": 72,
+          "reasonPattern": "Quick one-off CLI pipes ({{status}}) on the daily request allowance."
+        }
+      ]
+    }
+  ]
+}

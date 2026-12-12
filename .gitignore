@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+coverage/
+.env
+.env.*
+!.env.example
+video/node_modules/
+video/out/
+video/public/generated/
+video/public/ui/
+extension/dist/
+extension/*.zip

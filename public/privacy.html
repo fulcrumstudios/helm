@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helm — Privacy Policy</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #0b1120;
+        --surface: #111827;
+        --border: rgba(148, 163, 184, 0.22);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f8fafc;
+          --surface: #ffffff;
+          --border: rgba(15, 23, 42, 0.12);
+          --text: #0f172a;
+          --muted: #475569;
+          --accent: #2563eb;
+        }
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 32px 16px 64px;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 32px 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 26px 0 8px;
+        font-size: 16px;
+      }
+      p,
+      li {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      strong,
+      code {
+        color: var(--text);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 18px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">← Back to Helm</a>
+      <h1>Helm Privacy Policy</h1>
+      <div class="meta">Last updated: December 2026 · Open-Source MIT Project (Formerly PoolDeck · Unofficial, Not Affiliated with Google, OpenAI, or Anthropic)</div>
+
+      <p>
+        <strong>Helm</strong> (formerly PoolDeck) is a 100% client-side, static web application operated by
+        <a href="https://fulcrumstudios.dev" target="_blank" rel="noreferrer">Fulcrum Studios</a>.
+        There is <strong>no backend server, no database, no user tracking, and no analytics</strong>
+        operated by the developer.
+      </p>
+
+      <h2>1. Data Stored Locally in Your Browser</h2>
+      <p>
+        Your selected Google AI plan tier, pool usage gauges, rolling reset timers, credit tranches,
+        perk statuses, and history snapshots are stored solely inside your browser's
+        <code>localStorage</code>.
+      </p>
+
+      <h2>2. Optional "Sign in with Google" Cloud Sync (<code>drive.appdata</code>)</h2>
+      <p>
+        If you choose to sign in with Google to synchronize Helm across your PC and phone:
+      </p>
+      <ul>
+        <li>
+          Helm requests the non-sensitive <code>https://www.googleapis.com/auth/drive.appdata</code>
+          and <code>https://www.googleapis.com/auth/userinfo.email</code> scopes.
+        </li>
+        <li>
+          Helm only reads and writes a single JSON file (<code>pooldeck-state.json</code>) inside
+          your own private Google Drive <code>appDataFolder</code>. It <strong>cannot see, list, or read</strong>
+          any of your regular Google Drive files or folders.
+        </li>
+        <li>
+          OAuth access tokens are held strictly in browser memory for your active tab session and are
+          never written to <code>localStorage</code> or transmitted to any third-party server.
+        </li>
+        <li>
+          Any browser-saved Gemini API keys or personal tokens are <strong>automatically stripped</strong>
+          before writing to Google Drive or generating QR snapshot links.
+        </li>
+      </ul>
+
+      <h2>3. Optional Bring-Your-Own GCP Client ID (Developer Telemetry)</h2>
+      <p>
+        Power users who enter their own personal Google Cloud OAuth Client ID may optionally grant
+        <code>drive.metadata.readonly</code> (storage GB breakdown) and <code>monitoring.read</code>
+        (Gemini/Vertex API request counts). Those requests travel directly from your browser to
+        official Google APIs under your own GCP project.
+      </p>
+
+      <h2>4. Companion Chrome Extension &amp; Local Bridge</h2>
+      <p>
+        The optional Helm Chrome Extension reads only visible quota counters on supported AI
+        web tabs and passes them locally into Helm via same-origin <code>window.postMessage</code>.
+        It never accesses cookies, credentials, or unrelated browser tabs, and never sends data to
+        external servers.
+      </p>
+
+      <h2>5. Revoking Access &amp; Deleting Data</h2>
+      <ul>
+        <li>
+          Click <strong>Sign Out</strong> in Helm to immediately revoke the active in-memory token.
+        </li>
+        <li>
+          Revoke Helm's app permission at any time in
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">Google Account Permissions</a>.
+        </li>
+        <li>
+          Clear local browser data anytime via <strong>Integrations &amp; Data → Reset All Data</strong>.
+        </li>
+      </ul>
+
+      <h2>6. Open Source Verification &amp; Contact</h2>
+      <p>
+        Every line of Helm is publicly auditable at
+        <a href="https://github.com/fulcrumstudios/helm" target="_blank" rel="noreferrer">
+          github.com/fulcrumstudios/helm
+        </a>.
+        Privacy questions or feedback:
+        <a href="mailto:privacy@fulcrumstudios.dev">privacy@fulcrumstudios.dev</a> or
+        <a href="https://github.com/fulcrumstudios/helm/issues" target="_blank" rel="noreferrer">
+          GitHub Issues
+        </a>.
+      </p>
+    </main>
+  </body>
+</html>
