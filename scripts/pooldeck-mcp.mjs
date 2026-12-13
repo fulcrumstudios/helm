@@ -216,7 +216,7 @@ const TOOLS = [
   {
     name: 'pooldeck_council_brief',
     description:
-      'Returns Helm High-Effort Multi-Lab Council readiness (installed CLIs: Gemini 4 Neon via agy, GPT-6.3-Astra via codex, Claude Opus 5.5 via agy 3P / claude), living workflows, emerging tool radar, and project open decisions.',
+      'Returns PoolDeck High-Effort Multi-Lab Council readiness (installed CLIs: Gemini 4 Neon via agy, GPT-6.3-Astra via codex, Claude Opus 5.5 via agy 3P / claude), living workflows, emerging tool radar, and project open decisions.',
     inputSchema: {
       type: 'object',
       properties: {},

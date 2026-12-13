@@ -176,7 +176,7 @@ async function main() {
   const zipPath = path.join(EXT_DIR, 'pooldeck-extension-v2.zip');
   const zipped = await tryCreateZip(DIST_DIR, zipPath);
 
-  console.log(`Built Helm Live Companion Chrome Extension v2.2 (MV3) -> ${DIST_DIR}`);
+  console.log(`Built PoolDeck Live Companion Chrome Extension v2.2 (MV3) -> ${DIST_DIR}`);
   if (zipped) {
     console.log(`Packaged release zip -> ${zipPath}`);
   }

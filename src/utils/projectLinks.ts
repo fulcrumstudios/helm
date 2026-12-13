@@ -7,7 +7,7 @@ export function normalizeDroppedUrl(raw: string): string | null {
 
   let candidate = trimmed;
   if (!/^https?:\/\//i.test(candidate)) {
-    // Allow bare domain/path pastes like "github.com/fulcrumstudios/helm" or "myapp.vercel.app"
+    // Allow bare domain/path pastes like "github.com/fulcrumstudios/pooldeck" or "myapp.vercel.app"
     if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(candidate)) {
       candidate = `https://${candidate}`;
     } else {

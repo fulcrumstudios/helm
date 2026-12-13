@@ -27,11 +27,11 @@
   <!-- Brand header -->
   <rect x="72" y="56" width="56" height="56" rx="14" fill="url(#brand)" />
   <rect x="76" y="60" width="48" height="48" rx="11" fill="#0B0F1A" />
-  <text x="100" y="92" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">H</text>
+  <text x="100" y="92" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">PD</text>
 
-  <text x="148" y="88" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800">Helm</text>
-  <rect x="252" y="64" width="166" height="30" rx="15" fill="#1E293B" stroke="#334155" />
-  <text x="335" y="84" text-anchor="middle" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">100% CLIENT-SIDE</text>
+  <text x="148" y="88" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800">PoolDeck</text>
+  <rect x="318" y="64" width="166" height="30" rx="15" fill="#1E293B" stroke="#334155" />
+  <text x="401" y="84" text-anchor="middle" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">100% CLIENT-SIDE</text>
 
   <!-- Right SemiAnalysis Value Badge -->
   <rect x="782" y="58" width="346" height="44" rx="22" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5" />
@@ -78,5 +78,5 @@
     <text x="36" y="182" fill="#FCD34D" font-family="monospace" font-size="12" font-weight="700">~$1,499 Veo API equiv. ready</text>
   </g>
 
-  <text x="72" y="586" fill="#64748B" font-family="monospace" font-size="15">helm.fulcrumstudios.dev/?demo=1 · Open-Source MIT · Built by Fulcrum Studios</text>
+  <text x="72" y="586" fill="#64748B" font-family="monospace" font-size="15">pooldeck.fulcrumstudios.dev/?demo=1 · Open-Source MIT · Built by Fulcrum Studios</text>
 </svg>

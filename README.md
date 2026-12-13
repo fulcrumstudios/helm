@@ -1,15 +1,15 @@
-# Helm — Personal AI Command Center *(formerly PoolDeck)*
+# PoolDeck — Personal AI Command Center
 
-[![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-Launch_Now_(No_Sign--In)-2563EB?style=for-the-badge)](https://helm.fulcrumstudios.dev/?demo=1)
-[![Watch 70s Video](https://img.shields.io/badge/Explainer_Video-70s_1080p_MP4-10B981?style=for-the-badge)](https://github.com/fulcrumstudios/helm/releases/latest/download/pooldeck-explainer-1080p.mp4)
-[![Chrome Extension](https://img.shields.io/badge/Chrome_Extension-Helm_v2.2_MV3_.zip-F59E0B?style=for-the-badge)](https://github.com/fulcrumstudios/helm/releases/latest/download/pooldeck-extension-v2.zip)
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-Launch_Now_(No_Sign--In)-2563EB?style=for-the-badge)](https://pooldeck.fulcrumstudios.dev/?demo=1)
+[![Watch 70s Video](https://img.shields.io/badge/Explainer_Video-70s_1080p_MP4-10B981?style=for-the-badge)](https://github.com/fulcrumstudios/pooldeck/releases/latest/download/pooldeck-explainer-1080p.mp4)
+[![Chrome Extension](https://img.shields.io/badge/Chrome_Extension-PoolDeck_v2.2_MV3_.zip-F59E0B?style=for-the-badge)](https://github.com/fulcrumstudios/pooldeck/releases/latest/download/pooldeck-extension-v2.zip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)](LICENSE)
 
 > **Steer every AI subscription you pay for — Google AI (up to `$15,579/mo` / `77.9x` API value across 11 pools), optional OpenAI Codex (`GPT-6.3-Astra`), and Anthropic Claude (`Opus 5.5`) — with expandable project prompt cards and an adaptive high-effort multi-lab workflow coach. 100% client-side and privacy-first.**
 
-What started as a Google AI pool visualizer has grown into **Helm** — a personal multi-lab command center that live-tracks rolling 5-hour, weekly, daily, monthly, and 12-month FIFO quotas, reads across your projects to surface **Next Moves** with expandable **Where It Left Off & Open Decisions** briefs, and convenes high-effort models from every subscription you own to research emerging tools and continuously evolve your living workflows.
+**PoolDeck** is a personal multi-lab command center that live-tracks rolling 5-hour, weekly, daily, monthly, and 12-month FIFO quotas, reads across your projects to surface **Next Moves** with expandable **Where It Left Off & Open Decisions** briefs, and convenes high-effort models from every subscription you own to research emerging tools and continuously evolve your living workflows.
 
-**[Launch Interactive Demo (`?demo=1`, Zero Sign-In)](https://helm.fulcrumstudios.dev/?demo=1)** · **[Open Your Own Workspace](https://helm.fulcrumstudios.dev/)** · **[Chrome Web Store Submission Pack](extension/STORE_LISTING.md)**
+**[Launch Interactive Demo (`?demo=1`, Zero Sign-In)](https://pooldeck.fulcrumstudios.dev/?demo=1)** · **[Open Your Own Workspace](https://pooldeck.fulcrumstudios.dev/)** · **[Chrome Web Store Submission Pack](extension/STORE_LISTING.md)**
 
 ---
 
@@ -62,7 +62,7 @@ Anchored to SemiAnalysis's 2026 API-list-price benchmark (**`$10,436/mo` / `52.2
 
 ### 3. Live Sync Across Desktop, Browser, Coding Agents & Phone
 - **Live Antigravity CLI Sync (`npm run agy-bridge` or Zero-Clone One-Liner):** Pulls exact 5h/weekly fractions & ISO reset times from the official `agy usage --json` CLI, with optional 5-minute auto-sync & refill browser notifications — plus zero-daemon paste and phone screenshot OCR sync.
-- **Companion Chrome Extension v2.2 (MV3, `extension/`):** Strictly read-only extension that passively captures live balances whenever you visit **`flow.google.com`**, **`labs.google`**, **`aistudio.google.com`**, **`gemini.google.com`**, **`jules.google.com`**, or **`notebooklm.google.com`** — plus opt-in `optional_host_permissions` for **`claude.ai/settings/usage`** and **`chatgpt.com`** right from the toolbar HUD. Grab the prebuilt `.zip` from [GitHub Releases](https://github.com/fulcrumstudios/helm/releases/latest) or see [`extension/STORE_LISTING.md`](extension/STORE_LISTING.md).
+- **Companion Chrome Extension v2.2 (MV3, `extension/`):** Strictly read-only extension that passively captures live balances whenever you visit **`flow.google.com`**, **`labs.google`**, **`aistudio.google.com`**, **`gemini.google.com`**, **`jules.google.com`**, or **`notebooklm.google.com`** — plus opt-in `optional_host_permissions` for **`claude.ai/settings/usage`** and **`chatgpt.com`** right from the toolbar HUD. Grab the prebuilt `.zip` from [GitHub Releases](https://github.com/fulcrumstudios/pooldeck/releases/latest) or see [`extension/STORE_LISTING.md`](extension/STORE_LISTING.md).
 - **Closed-Loop Local MCP Server (`npm run pooldeck-mcp`) + 3 Cooperating Skills:** Zero-dependency stdio JSON-RPC 2.0 MCP server exposing **11 tools** (`pooldeck_status`, `pooldeck_route_task`, `pooldeck_log_usage`, `pooldeck_workflow_recipe`, `pooldeck_claim_reminders`, `pooldeck_project_signals`, `pooldeck_next_moves`, `pooldeck_record_card_outcome`, `pooldeck_meta_review`, `pooldeck_council_brief`, and `pooldeck_save_workflow_update`) to Antigravity, Claude Code, Cursor, and Gemini CLI — paired with [`skills/pooldeck-router/SKILL.md`](skills/pooldeck-router/SKILL.md), [`skills/pooldeck-prompt-agent/SKILL.md`](skills/pooldeck-prompt-agent/SKILL.md), and [`skills/pooldeck-prompt-meta/SKILL.md`](skills/pooldeck-prompt-meta/SKILL.md).
 - **1-Tap Google Drive `appDataFolder` Sync + Zero-Login Phone QR + PWA:** Sync PC ↔ Phone via Google's private non-sensitive `drive.appdata` scope (production-verified, zero backend database, API keys always stripped, see [`privacy.html`](public/privacy.html)) or transfer a compressed snapshot instantly via camera QR (`#snapshot=...`).
 - **"Ask My Gemini" Missing-Data Auto-Fill Bridge:** Generates a strict anti-hallucination prompt for your personal Gemini (`@Gmail` receipts + optional Mariner) to fill unverified perks, renewal day, or past credit claims through a reviewable diff modal.
@@ -73,7 +73,7 @@ Anchored to SemiAnalysis's 2026 API-list-price benchmark (**`$10,436/mo` / `52.2
 
 ### 5. Predictive Next Moves (with Expandable Project Briefs), Living Workflows & High-Effort Multi-Lab Council
 - **Expandable Project Briefs & Open Decisions:** Every **Next Moves** card expands in one click to show **Where It Left Off** (active branch, recent commits, uncommitted WIP files), **Key Points**, and interactive **Decisions to Make** you can check off, annotate, and inject straight into the ready-to-run prompt.
-- **Opt-In Multi-Provider Pools:** Keep Helm 100% Google-only, or toggle on **OpenAI Codex (`GPT-6.3-Astra`)** (reading exact 5h & 7d `rate_limits` from local `~/.codex/sessions/`) and **Claude Code (Anthropic Direct)** (reading local 7d `cost-state` activity strictly separated from subscription `%` and Google Antigravity 3P).
+- **Opt-In Multi-Provider Pools:** Keep PoolDeck 100% Google-only, or toggle on **OpenAI Codex (`GPT-6.3-Astra`)** (reading exact 5h & 7d `rate_limits` from local `~/.codex/sessions/`) and **Claude Code (Anthropic Direct)** (reading local 7d `cost-state` activity strictly separated from subscription `%` and Google Antigravity 3P).
 - **Adaptive Research & Workflow Architect Meta Coach (`pooldeck-prompt-meta`):** Convenes high-effort models across every subscription you own (**Gemini 4 Neon High**, **GPT-6.3-Astra**, and **Claude Opus 5.5** via Google 3P first → Claude Pro fallback) on demand with per-lab quota previews, tracks newly released models/CLIs/MCP patterns in a live **Emerging Tool Radar**, and continuously updates versioned **Living Workflows** + bounded `±10%` prompt weights with **1-click rollback**.
 
 ---
@@ -85,22 +85,22 @@ npm install
 npm run dev
 ```
 
-To enable **1-click live Antigravity `Refresh`** and **Antigravity-powered AI Advisor chat** (works with both `localhost` and `https://helm.fulcrumstudios.dev/`):
+To enable **1-click live Antigravity `Refresh`** and **Antigravity-powered AI Advisor chat** (works with both `localhost` and `https://pooldeck.fulcrumstudios.dev/`):
 
 ```bash
 # From a cloned repo:
 npm run agy-bridge
 
 # Or zero-clone one-liner (macOS / Linux):
-curl -fsSL https://raw.githubusercontent.com/fulcrumstudios/helm/main/scripts/agy-bridge.mjs -o /tmp/agy-bridge.mjs && node /tmp/agy-bridge.mjs
+curl -fsSL https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/scripts/agy-bridge.mjs -o /tmp/agy-bridge.mjs && node /tmp/agy-bridge.mjs
 ```
 
 ```powershell
 # Or zero-clone one-liner (Windows PowerShell):
-irm https://raw.githubusercontent.com/fulcrumstudios/helm/main/scripts/agy-bridge.mjs -OutFile "$env:TEMP\agy-bridge.mjs"; node "$env:TEMP\agy-bridge.mjs"
+irm https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/scripts/agy-bridge.mjs -OutFile "$env:TEMP\agy-bridge.mjs"; node "$env:TEMP\agy-bridge.mjs"
 ```
 
-> **Bridge Security Note:** `scripts/agy-bridge.mjs` binds strictly to loopback (`127.0.0.1:47321`), enforces an explicit origin allowlist (`https://helm.fulcrumstudios.dev` and `http://localhost:*`), allows only fixed safe model names, and runs `agy --print --sandbox --disable-slash-commands` inside `os.tmpdir()`.
+> **Bridge Security Note:** `scripts/agy-bridge.mjs` binds strictly to loopback (`127.0.0.1:47321`), enforces an explicit origin allowlist (`https://pooldeck.fulcrumstudios.dev` and `http://localhost:*`), allows only fixed safe model names, and runs `agy --print --sandbox --disable-slash-commands` inside `os.tmpdir()`.
 
 Run checks, tests, extension build & local MCP server:
 

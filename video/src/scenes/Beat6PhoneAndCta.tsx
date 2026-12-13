@@ -214,7 +214,7 @@ export const Beat6PhoneAndCta: React.FC<{ durationFrames: number }> = ({ duratio
               marginBottom: 30,
             }}
           >
-            helm.fulcrumstudios.dev
+            pooldeck.fulcrumstudios.dev
           </div>
 
           {/* Trust Pills */}

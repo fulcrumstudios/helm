@@ -10,11 +10,11 @@ import {
 describe('syncLink & Drive cloud sanitization', () => {
   it('builds an OAuth phone setup URL carrying client ID, project ID, and open_sync flag', () => {
     const url = buildOAuthPhoneSetupUrl(
-      'https://helm.fulcrumstudios.dev/#old',
+      'https://pooldeck.fulcrumstudios.dev/#old',
       '12345.apps.googleusercontent.com',
       'my-gcp-project'
     );
-    expect(url).toContain('https://helm.fulcrumstudios.dev/#');
+    expect(url).toContain('https://pooldeck.fulcrumstudios.dev/#');
     expect(url).toContain('oauth_client_id=12345.apps.googleusercontent.com');
     expect(url).toContain('gcp_project_id=my-gcp-project');
     expect(url).toContain('open_sync=1');
@@ -30,7 +30,7 @@ describe('syncLink & Drive cloud sanitization', () => {
     state.advisorConfig.rememberApiKeyLocally = true;
 
     const url = await buildZeroLoginSnapshotUrl(
-      'https://helm.fulcrumstudios.dev/',
+      'https://pooldeck.fulcrumstudios.dev/',
       state
     );
     expect(url).toContain('#snapshot=');

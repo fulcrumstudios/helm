@@ -96,12 +96,12 @@ export function renderVerdictCardDataUrl(
   drawRoundedRect(ctx, 72, 72, 42, 42, 12);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 22px system-ui, -apple-system, sans-serif';
-  ctx.fillText('H', 85, 101);
+  ctx.font = '800 20px system-ui, -apple-system, sans-serif';
+  ctx.fillText('PD', 79, 100);
 
   ctx.fillStyle = '#f8fafc';
   ctx.font = '800 22px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Helm · 30-Day AI Subscription Verdict', 128, 95);
+  ctx.fillText('PoolDeck · 30-Day AI Subscription Verdict', 128, 95);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '600 15px system-ui, -apple-system, sans-serif';
@@ -196,7 +196,7 @@ export function renderVerdictCardDataUrl(
   // Footer
   ctx.fillStyle = '#64748b';
   ctx.font = '600 14px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('helm.fulcrumstudios.dev · 100% client-side, zero PII', 72, 558);
+  ctx.fillText('pooldeck.fulcrumstudios.dev · 100% client-side, zero PII', 72, 558);
 
   return canvas.toDataURL('image/png');
 }
@@ -206,7 +206,7 @@ export function formatVerdictMarkdownSummary(
   apiValueSummary?: PlanApiValueSummary
 ): string {
   const lines = [
-    `**Helm AI Subscription Verdict (${verdict.currentTierName} · $${verdict.currentMonthlyCostUsd.toFixed(2)}/mo)**`,
+    `**PoolDeck AI Subscription Verdict (${verdict.currentTierName} · $${verdict.currentMonthlyCostUsd.toFixed(2)}/mo)**`,
     `> ${verdict.headline}`,
     `${verdict.subheadline}`,
     ...(apiValueSummary && apiValueSummary.totalIncludedMonthlyCeilingUsd > 0
@@ -217,7 +217,7 @@ export function formatVerdictMarkdownSummary(
     '',
     ...verdict.proofMetrics.map((m) => `- **${m.label}:** ${m.valueText} (${m.subText})`),
     '',
-    `_Confidence: ${verdict.confidenceLabel} · Generated locally by Helm_`,
+    `_Confidence: ${verdict.confidenceLabel} · Generated locally by PoolDeck_`,
   ];
   return lines.join('\n');
 }

@@ -1,8 +1,8 @@
 {
-  "name": "helm",
+  "name": "pooldeck",
   "version": "1.0.0",
   "private": true,
-  "description": "Helm (formerly PoolDeck) — 100% client-side personal AI command center for Google AI, OpenAI Codex, and Anthropic Claude subscriptions.",
+  "description": "PoolDeck — 100% client-side personal AI command center for Google AI, OpenAI Codex, and Anthropic Claude subscriptions.",
   "type": "module",
   "scripts": {
     "dev": "vite",

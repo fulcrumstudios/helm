@@ -123,7 +123,7 @@ describe('PoolDeck App integration', () => {
 
     // Handoff into Coach Chat sub-tab
     fireEvent.click(screen.getByRole('button', { name: /Discuss in Chat/i }));
-    expect(screen.getByText(/Helm Workflow Coach/i)).toBeInTheDocument();
+    expect(screen.getByText(/PoolDeck Workflow Coach/i)).toBeInTheDocument();
   });
 
   it('lets user click a Cold pool in the Heatmap to ask project ideas and shows clear non-strikethrough Perk verification states', async () => {
@@ -144,7 +144,7 @@ describe('PoolDeck App integration', () => {
         name: /What could I use Jules for on one of my projects\?/i,
       })
     );
-    expect(screen.getByText(/Helm Workflow Coach/i)).toBeInTheDocument();
+    expect(screen.getByText(/PoolDeck Workflow Coach/i)).toBeInTheDocument();
     const promptBox = screen.getByLabelText(
       /Ask Gemini Advisor about your pools and GitHub workflow/i
     ) as HTMLTextAreaElement;
@@ -406,12 +406,12 @@ describe('PoolDeck App integration', () => {
     expect(await screen.findByText(/\$100\/mo Credits Claimed/i)).toBeInTheDocument();
   });
 
-  it('supports v4.0 Helm Multi-Provider Subscriptions, Expandable Card Briefs & Adaptive Meta Coach Council', async () => {
+  it('supports v4.0 PoolDeck Multi-Provider Subscriptions, Expandable Card Briefs & Adaptive Meta Coach Council', async () => {
     useDashboardStore.getState().loadDemoProfile();
     render(<App />);
 
-    // 1. Header brand is Helm and Pool Deck shows compact 1-line Next Moves opportunity strip
-    expect(screen.getByRole('heading', { name: /^Helm$/i })).toBeInTheDocument();
+    // 1. Header brand is PoolDeck and Pool Deck shows compact 1-line Next Moves opportunity strip
+    expect(screen.getByRole('heading', { name: /^PoolDeck$/i })).toBeInTheDocument();
     expect(screen.getByText(/Open Prompt Cards →/i)).toBeInTheDocument();
 
     // 2. Enable OpenAI Codex & Claude Code in Integrations & Data -> Connected Subscriptions
@@ -427,7 +427,7 @@ describe('PoolDeck App integration', () => {
     // 3. Navigate to Next Moves -> renders top 3 grounded prompt cards with Expandable Brief & Decisions
     fireEvent.click(screen.getByRole('button', { name: /Next Moves/i }));
     expect(
-      await screen.findByLabelText(/Helm Predictive Next Moves/i)
+      await screen.findByLabelText(/PoolDeck Predictive Next Moves/i)
     ).toBeInTheDocument();
 
     const expandBtns = screen.getAllByRole('button', { name: /Expand Where Left Off & Decisions/i });
@@ -445,7 +445,7 @@ describe('PoolDeck App integration', () => {
     // 4. Open Meta Coach & Council -> inspect High-Effort seats, Living Workflows & Emerging Tool Radar
     fireEvent.click(screen.getByRole('button', { name: /Meta Coach & Council/i }));
     expect(
-      screen.getByLabelText(/Helm Adaptive Meta Coach & Multi-Lab Workflow Council/i)
+      screen.getByLabelText(/PoolDeck Adaptive Meta Coach & Multi-Lab Workflow Council/i)
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Gemini 4 Neon High/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/GPT-6\.3-Astra/i).length).toBeGreaterThanOrEqual(1);

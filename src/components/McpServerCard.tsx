@@ -32,7 +32,7 @@ const CLIENT_LABELS: Record<McpClientTab, { label: string; configPath: string }>
 
 function buildMcpSnippet(client: McpClientTab): string {
   if (client === 'skill') {
-    return `# Install the closed-loop auto-routing skill (macOS/Linux)\nmkdir -p ~/.gemini/config/skills/pooldeck-router\ncurl -fsSL https://raw.githubusercontent.com/fulcrumstudios/helm/main/skills/pooldeck-router/SKILL.md \\\n  -o ~/.gemini/config/skills/pooldeck-router/SKILL.md\n\n# Windows PowerShell:\nNew-Item -ItemType Directory -Force "$HOME\\.gemini\\config\\skills\\pooldeck-router" | Out-Null\nirm https://raw.githubusercontent.com/fulcrumstudios/helm/main/skills/pooldeck-router/SKILL.md -OutFile "$HOME\\.gemini\\config\\skills\\pooldeck-router\\SKILL.md"`;
+    return `# Install the closed-loop auto-routing skill (macOS/Linux)\nmkdir -p ~/.gemini/config/skills/pooldeck-router\ncurl -fsSL https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/skills/pooldeck-router/SKILL.md \\\n  -o ~/.gemini/config/skills/pooldeck-router/SKILL.md\n\n# Windows PowerShell:\nNew-Item -ItemType Directory -Force "$HOME\\.gemini\\config\\skills\\pooldeck-router" | Out-Null\nirm https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/skills/pooldeck-router/SKILL.md -OutFile "$HOME\\.gemini\\config\\skills\\pooldeck-router\\SKILL.md"`;
   }
   const entry = {
     command: 'node',
@@ -97,7 +97,7 @@ export function McpServerCard({
             </span>
           </div>
           <p className="text-xs text-ink-secondary max-w-2xl">
-            Let Antigravity, Claude Code, Cursor, or Gemini CLI ask Helm which AI pool is
+            Let Antigravity, Claude Code, Cursor, or Gemini CLI ask PoolDeck which AI pool is
             open <em>before</em> generating images, video, TTS, or tests — fetch project Next Moves,
             sync living workflows, and automatically route around 402/429 walls.
           </p>

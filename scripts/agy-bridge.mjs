@@ -117,6 +117,7 @@ const ALLOWED_MODELS = new Set([
 
 function isAllowedOrigin(origin) {
   if (!origin) return true;
+  if (origin === 'https://pooldeck.fulcrumstudios.dev') return true;
   if (origin === 'https://helm.fulcrumstudios.dev') return true;
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return true;
   return false;
@@ -299,7 +300,7 @@ const server = http.createServer(async (req, res) => {
       {
         ok: true,
         version: '4.0.0',
-        service: 'helm-agy-bridge',
+        service: 'pooldeck-agy-bridge',
         command: `${AGY_BIN} usage --json`,
         stateFile: getTelemetryStatePath(),
         features: [
@@ -523,7 +524,7 @@ const server = http.createServer(async (req, res) => {
           workflows: Array.isArray(body.workflows) ? body.workflows : undefined,
           toolRadar: Array.isArray(body.toolRadar) ? body.toolRadar : undefined,
         },
-        typeof body.summary === 'string' ? body.summary : 'Synced from Helm UI'
+        typeof body.summary === 'string' ? body.summary : 'Synced from PoolDeck UI'
       );
       writeJson(res, 200, { ok: true, store: saved }, origin);
     } catch (err) {
@@ -621,12 +622,12 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`\nHelm Local Bridge v4.0 (formerly PoolDeck) listening on http://${HOST}:${PORT}`);
+  console.log(`\nPoolDeck Local Bridge v4.0 listening on http://${HOST}:${PORT}`);
   console.log(`  Usage Endpoint     : GET  http://${HOST}:${PORT}/agy-usage (\`${AGY_BIN} usage --json\`)`);
   console.log(`  Chat Endpoint      : POST http://${HOST}:${PORT}/agy-chat  (\`${AGY_BIN} --print --sandbox\`)`);
   console.log(`  Council Endpoint   : POST http://${HOST}:${PORT}/meta-council/run (Gemini 4 Neon + GPT-6.3-Astra + Claude Opus 5.5)`);
   console.log(`  Telemetry Mirror   : GET/POST http://${HOST}:${PORT}/pool-telemetry`);
   console.log(`  Local State File   : ${getTelemetryStatePath()} (secret-free)`);
-  console.log('  Origins            : https://helm.fulcrumstudios.dev, http://localhost:*');
+  console.log('  Origins            : https://pooldeck.fulcrumstudios.dev, http://localhost:*');
   console.log('  Press Ctrl+C to stop.\n');
 });

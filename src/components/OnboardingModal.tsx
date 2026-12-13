@@ -64,10 +64,10 @@ export function OnboardingModal({
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
                 <Sparkles className="h-3.5 w-3.5" />
-                Helm · Personal AI Command Center
+                PoolDeck · Personal AI Command Center
               </div>
               <a
-                href="https://github.com/fulcrumstudios/helm/releases/latest/download/pooldeck-explainer-1080p.mp4"
+                href="https://github.com/fulcrumstudios/pooldeck/releases/latest/download/pooldeck-explainer-1080p.mp4"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition"

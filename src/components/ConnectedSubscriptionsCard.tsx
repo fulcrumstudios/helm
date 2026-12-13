@@ -47,7 +47,7 @@ export function ConnectedSubscriptionsCard({
               Connected Subscriptions (Optional: Claude Code &amp; OpenAI Codex)
             </h2>
             <p className="text-xs text-ink-secondary mt-0.5">
-              Keep Helm Google-only, or opt in to track your standalone Anthropic Claude &amp; OpenAI Codex pools alongside Google AI so <strong>Next Moves</strong> and the <strong>Meta Coach Council</strong> route work across every subscription you pay for.
+              Keep PoolDeck Google-only, or opt in to track your standalone Anthropic Claude &amp; OpenAI Codex pools alongside Google AI so <strong>Next Moves</strong> and the <strong>Meta Coach Council</strong> route work across every subscription you pay for.
             </p>
           </div>
         </div>

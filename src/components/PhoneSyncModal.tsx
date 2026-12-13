@@ -37,7 +37,7 @@ import {
   buildZeroLoginSnapshotUrl,
 } from '../utils/syncLink';
 
-const PUBLIC_HOSTED_URL = 'https://helm.fulcrumstudios.dev/';
+const PUBLIC_HOSTED_URL = 'https://pooldeck.fulcrumstudios.dev/';
 
 interface PhoneSyncModalProps {
   open: boolean;

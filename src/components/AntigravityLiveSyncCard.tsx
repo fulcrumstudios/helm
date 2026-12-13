@@ -367,7 +367,7 @@ export function AntigravityLiveSyncCard({
                     type="button"
                     onClick={() => {
                       const cmd =
-                        'irm https://raw.githubusercontent.com/fulcrumstudios/helm/main/scripts/agy-bridge.mjs -OutFile "$env:TEMP\\agy-bridge.mjs"; node "$env:TEMP\\agy-bridge.mjs"';
+                        'irm https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/scripts/agy-bridge.mjs -OutFile "$env:TEMP\\agy-bridge.mjs"; node "$env:TEMP\\agy-bridge.mjs"';
                       navigator.clipboard?.writeText(cmd);
                       onNotify('Copied Windows PowerShell zero-clone bridge command.');
                     }}
@@ -379,7 +379,7 @@ export function AntigravityLiveSyncCard({
                     type="button"
                     onClick={() => {
                       const cmd =
-                        'curl -fsSL https://raw.githubusercontent.com/fulcrumstudios/helm/main/scripts/agy-bridge.mjs -o /tmp/agy-bridge.mjs && node /tmp/agy-bridge.mjs';
+                        'curl -fsSL https://raw.githubusercontent.com/fulcrumstudios/pooldeck/main/scripts/agy-bridge.mjs -o /tmp/agy-bridge.mjs && node /tmp/agy-bridge.mjs';
                       navigator.clipboard?.writeText(cmd);
                       onNotify('Copied macOS/Linux zero-clone bridge command.');
                     }}
@@ -557,7 +557,7 @@ export function AntigravityLiveSyncCard({
                     }}
                     className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer"
                   >
-                    Apply Extracted Numbers to Helm
+                    Apply Extracted Numbers to PoolDeck
                   </button>
                 </div>
               )}

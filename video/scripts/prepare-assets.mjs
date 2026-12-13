@@ -79,7 +79,7 @@ const BEAT_DEFS = [
     captions: [
       { atRatio: 0.0, text: 'Sync PC to phone with a QR code or private Google Drive.' },
       { atRatio: 0.42, text: 'No servers, no tracking — free and open source.' },
-      { atRatio: 0.76, text: 'Try PoolDeck at helm.fulcrumstudios.dev' },
+      { atRatio: 0.76, text: 'Try PoolDeck at pooldeck.fulcrumstudios.dev' },
     ],
   },
 ];

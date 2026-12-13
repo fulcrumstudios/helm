@@ -219,7 +219,7 @@ export function formatMonthlyDigestMarkdown(
         : 'Unspecified';
 
   const lines: string[] = [
-    `# Helm Monthly AI Subscription Digest (${dateStr})`,
+    `# PoolDeck Monthly AI Subscription Digest (${dateStr})`,
     '',
     `- **Plan:** ${spec.name} ($${roi.effectiveMonthlyCostUsd.toFixed(2)}/mo · billing day ${state.billingDayOfMonth})`,
     `- **30-Day Verdict:** **${verdict.headline}** (${verdict.coveragePct}% realized coverage · $${verdict.realizedMonthlyValueUsd.toFixed(2)}/mo value)`,
@@ -256,7 +256,7 @@ export function formatMonthlyDigestMarkdown(
       family.openSeats > 0 ? ` · ${family.openSeats} open seats` : ''
     })`,
     '',
-    '_Generated locally by Helm — zero API keys or private credentials included._',
+    '_Generated locally by PoolDeck — zero API keys or private credentials included._',
   ];
 
   return lines.join('\n');
@@ -268,7 +268,7 @@ export function downloadMarkdownDigest(markdown: string, now: Date = new Date())
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `helm-digest-${ym}.md`;
+  a.download = `pooldeck-digest-${ym}.md`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -76,6 +76,6 @@ describe('30-day subscription verdict engine', () => {
     const verdict = evaluateSubscriptionVerdict(pro, fixedNow);
     expect(verdict.kind).toBe('underprovisioned');
     expect(verdict.recommendedTierId).toBe('ai_ultra_5x');
-    expect(formatVerdictMarkdownSummary(verdict)).toContain('Helm AI Subscription Verdict');
+    expect(formatVerdictMarkdownSummary(verdict)).toContain('PoolDeck AI Subscription Verdict');
   });
 });

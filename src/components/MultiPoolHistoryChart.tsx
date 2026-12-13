@@ -54,14 +54,14 @@ export function MultiPoolHistoryChart({
     const md = formatMonthlyDigestMarkdown(state, now);
     navigator.clipboard?.writeText(md);
     setCopiedDigest(true);
-    onNotify?.('Copied monthly Helm Markdown digest to clipboard.');
+    onNotify?.('Copied monthly PoolDeck Markdown digest to clipboard.');
     window.setTimeout(() => setCopiedDigest(false), 1800);
   };
 
   const handleDownloadDigest = () => {
     const md = formatMonthlyDigestMarkdown(state, now);
     downloadMarkdownDigest(md, now);
-    onNotify?.('Downloaded monthly Helm digest (.md).');
+    onNotify?.('Downloaded monthly PoolDeck digest (.md).');
   };
 
   // Pure SVG geometry (wide 4:1 viewBox fills desktop cards cleanly while scaling on mobile)

@@ -57,7 +57,7 @@ export function ExtensionCompanionCard({
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="https://github.com/fulcrumstudios/helm/releases/latest/download/pooldeck-extension-v2.zip"
+            href="https://github.com/fulcrumstudios/pooldeck/releases/latest/download/pooldeck-extension-v2.zip"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-500 transition"
@@ -112,7 +112,7 @@ export function ExtensionCompanionCard({
         <div className="rounded-xl surface-elevated p-3 space-y-1">
           <div className="font-bold text-ink">3. Zero-Effort Live Sync</div>
           <p className="text-[11px] text-ink-secondary leading-relaxed">
-            Open any supported AI surface once — Helm updates automatically via local{' '}
+            Open any supported AI surface once — PoolDeck updates automatically via local{' '}
             <code className="font-mono-tabular text-ink">postMessage</code> (works even without{' '}
             <code className="font-mono-tabular text-ink">agy-bridge</code>).
           </p>
@@ -133,7 +133,7 @@ export function ExtensionCompanionCard({
           </span>
         </div>
         <a
-          href="https://github.com/fulcrumstudios/helm/tree/main/extension"
+          href="https://github.com/fulcrumstudios/pooldeck/tree/main/extension"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 font-semibold text-blue-500 hover:underline"

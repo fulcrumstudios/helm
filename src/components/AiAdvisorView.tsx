@@ -288,7 +288,7 @@ export function AiAdvisorView({
       'How can I get the most value out of my underutilized Google AI plan pools for my projects?';
     const fullBundle = `${systemContext}\n\n---\n\n### My Question\n${q}`;
     navigator.clipboard?.writeText(fullBundle);
-    onNotify('Copied full Helm + GitHub prompt — paste directly into gemini.google.com!');
+    onNotify('Copied full PoolDeck + GitHub prompt — paste directly into gemini.google.com!');
   };
 
   const handleSendMessage = async (overrideText?: string, overrideLinks?: AttachedProjectLink[]) => {
@@ -1110,7 +1110,7 @@ export function AiAdvisorView({
           <div className="flex flex-wrap items-center gap-2">
             <Bot className="h-4.5 w-4.5 text-blue-500" />
             <span className="text-sm font-bold text-ink">
-              Helm Workflow Coach
+              PoolDeck Workflow Coach
             </span>
             <span
               className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${

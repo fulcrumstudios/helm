@@ -403,11 +403,11 @@ export default function App() {
           useDashboardStore.getState().importBackupState(restored);
           setActiveTab('overview');
           setToast({
-            message: 'Loaded live Helm snapshot from QR link (API keys excluded).',
+            message: 'Loaded live PoolDeck snapshot from QR link (API keys excluded).',
           });
         })
         .catch(() => {
-          setToast({ message: 'Could not decode Helm QR snapshot link.' });
+          setToast({ message: 'Could not decode PoolDeck QR snapshot link.' });
         });
       return;
     }
@@ -507,7 +507,7 @@ export default function App() {
             const latestLogs = useDashboardStore.getState().usageLogs.slice(0, count);
             const names = latestLogs.map((l) => l.poolName).join(', ');
             try {
-              new Notification('Helm: Usage Pool Refilled', {
+              new Notification('PoolDeck: Usage Pool Refilled', {
                 body: names
                   ? `${names} returned to 100% capacity.`
                   : `${count} usage pool(s) automatically refilled.`,
@@ -646,12 +646,12 @@ export default function App() {
           {/* Group 1: Brand */}
           <div className="order-1 flex items-center gap-2 shrink-0">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-emerald-400 to-amber-400 p-[2px] shadow-sm">
-              <div className="flex h-full w-full items-center justify-center rounded-[9px] bg-slate-950 text-white font-mono-tabular text-xs font-extrabold">
-                H
+              <div className="flex h-full w-full items-center justify-center rounded-[9px] bg-slate-950 text-white font-mono-tabular text-[11px] font-extrabold">
+                PD
               </div>
             </div>
             <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-ink whitespace-nowrap shrink-0">
-              Helm
+              PoolDeck
             </h1>
           </div>
 
@@ -1342,7 +1342,7 @@ export default function App() {
                     requestExtensionSyncNow();
                     showToast(
                       extensionConnected
-                        ? 'Requested fresh sync from Helm Chrome Extension.'
+                        ? 'Requested fresh sync from PoolDeck Chrome Extension.'
                         : 'Extension not detected yet — load `extension/dist` unpacked in chrome://extensions.'
                     );
                   }}
@@ -1365,7 +1365,7 @@ export default function App() {
                     showToast(
                       updates > 0
                         ? `Synced local MCP hub (${updates} agent update${updates === 1 ? '' : 's'} merged).`
-                        : 'Synced Helm telemetry to local MCP hub (~/.pooldeck/live-state.json).'
+                        : 'Synced PoolDeck telemetry to local MCP hub (~/.pooldeck/live-state.json).'
                     );
                   }}
                   onOpenGeminiAudit={() => setGeminiAuditOpen(true)}
@@ -1381,7 +1381,7 @@ export default function App() {
       <footer className="border-t border-hairline mt-8 py-4 px-4 sm:px-6">
         <div className="mx-auto max-w-[1440px] flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
           <span>
-            Helm (formerly PoolDeck) · Open-source personal AI command center · Tier defaults verified{' '}
+            PoolDeck · Open-source personal AI command center · Tier defaults verified{' '}
             {SPECS_LAST_VERIFIED} (unofficial, not affiliated with Google, OpenAI, or Anthropic)
           </span>
           <div className="flex flex-wrap items-center gap-3">
@@ -1394,12 +1394,12 @@ export default function App() {
               Privacy
             </a>
             <a
-              href="https://github.com/fulcrumstudios/helm"
+              href="https://github.com/fulcrumstudios/pooldeck"
               target="_blank"
               rel="noreferrer"
               className="font-semibold text-ink-secondary hover:text-ink transition"
             >
-              github.com/fulcrumstudios/helm
+              github.com/fulcrumstudios/pooldeck
             </a>
             <a
               href="https://fulcrumstudios.dev"

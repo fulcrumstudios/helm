@@ -1,4 +1,4 @@
-# Contributing to Helm
+# Contributing to PoolDeck
 
 Contributions are welcome — especially updates keeping Google AI, OpenAI Codex, and Anthropic Claude subscription tier defaults, pool limits, and official links accurate.
 

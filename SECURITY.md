@@ -2,7 +2,7 @@
 
 ## Architecture Note
 
-Helm (formerly PoolDeck) is a 100% client-side web application with zero backend database. Optional local tools (`scripts/agy-bridge.mjs` and `scripts/pooldeck-mcp.mjs`) bind strictly to `127.0.0.1` loopback and strip sensitive credentials before writing `~/.pooldeck/live-state.json`.
+PoolDeck is a 100% client-side web application with zero backend database. Optional local tools (`scripts/agy-bridge.mjs` and `scripts/pooldeck-mcp.mjs`) bind strictly to `127.0.0.1` loopback and strip sensitive credentials before writing `~/.pooldeck/live-state.json`.
 
 ## Reporting a Vulnerability
 

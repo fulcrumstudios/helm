@@ -83,7 +83,7 @@ describe('historyChart', () => {
 
     const md = formatMonthlyDigestMarkdown(state, now);
 
-    expect(md).toContain('# Helm Monthly AI Subscription Digest (2026-12-10)');
+    expect(md).toContain('# PoolDeck Monthly AI Subscription Digest (2026-12-10)');
     expect(md).toContain('AI Studio Prepay ($4.83 buffer)');
     expect(md).toContain('Antigravity · Gemini Models');
     expect(md).toContain('Google Flow Credits');

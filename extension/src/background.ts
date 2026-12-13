@@ -18,8 +18,8 @@ interface StoredObservation {
 }
 
 const OPTIONAL_OBSERVERS: Array<{ id: string; origin: string }> = [
-  { id: 'helm-claude-observer', origin: 'https://claude.ai/*' },
-  { id: 'helm-chatgpt-observer', origin: 'https://chatgpt.com/*' },
+  { id: 'pooldeck-claude-observer', origin: 'https://claude.ai/*' },
+  { id: 'pooldeck-chatgpt-observer', origin: 'https://chatgpt.com/*' },
 ];
 
 async function syncOptionalContentScripts(): Promise<void> {
@@ -67,7 +67,7 @@ function updateBadge(): void {
       chrome.action.setBadgeText({ text });
       chrome.action.setBadgeBackgroundColor({ color });
       chrome.action.setTitle({
-        title: `Helm · Lowest 5h pool: ${lowest}%${
+        title: `PoolDeck · Lowest 5h pool: ${lowest}%${
           typeof summary.flowRemaining === 'number'
             ? ` · Flow: ${summary.flowRemaining.toLocaleString()} cr`
             : ''
@@ -81,12 +81,12 @@ function updateBadge(): void {
       const shortFlow = flowRem >= 1000 ? `${Math.round(flowRem / 1000)}k` : String(flowRem);
       chrome.action.setBadgeText({ text: shortFlow });
       chrome.action.setBadgeBackgroundColor({ color: '#2563eb' });
-      chrome.action.setTitle({ title: `Helm · Flow: ${flowRem.toLocaleString()} credits` });
+      chrome.action.setTitle({ title: `PoolDeck · Flow: ${flowRem.toLocaleString()} credits` });
       return;
     }
 
     chrome.action.setBadgeText({ text: '' });
-    chrome.action.setTitle({ title: 'Helm — Open a supported AI surface or Helm to sync' });
+    chrome.action.setTitle({ title: 'PoolDeck — Open a supported AI surface or PoolDeck to sync' });
   });
 }
 

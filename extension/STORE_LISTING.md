@@ -1,4 +1,4 @@
-# Helm Live Companion *(formerly PoolDeck)* — Chrome Web Store Submission Pack (v2.2.0)
+# PoolDeck Live Companion — Chrome Web Store Submission Pack (v2.2.0)
 
 Everything needed to publish `extension/pooldeck-extension-v2.zip` to the Chrome Web Store Developer Dashboard in ~3 minutes.
 
@@ -11,17 +11,17 @@ npm run build:extension
 # Produces: extension/pooldeck-extension-v2.zip (Manifest V3, version 2.2.0)
 ```
 Or download directly:
-`https://github.com/fulcrumstudios/helm/releases/latest/download/pooldeck-extension-v2.zip`
+`https://github.com/fulcrumstudios/pooldeck/releases/latest/download/pooldeck-extension-v2.zip`
 
 ## 2. Store Listing Copy
-- **Name:** `Helm Live Companion`
+- **Name:** `PoolDeck Live Companion`
 - **Short Description (<= 132 chars):**
-  `Read-only live usage observer & toolbar HUD for Helm — syncs Google AI surfaces plus optional Claude.ai & ChatGPT/Codex quotas locally.`
+  `Read-only live usage observer & toolbar HUD for PoolDeck — syncs Google AI surfaces plus optional Claude.ai & ChatGPT/Codex quotas.`
 - **Category:** `Productivity` (or `Developer Tools`)
 - **Language:** `English`
-- **Homepage URL:** `https://helm.fulcrumstudios.dev/?demo=1`
-- **Support URL:** `https://github.com/fulcrumstudios/helm/issues`
-- **Privacy Policy URL:** `https://helm.fulcrumstudios.dev/privacy.html`
+- **Homepage URL:** `https://pooldeck.fulcrumstudios.dev/?demo=1`
+- **Support URL:** `https://github.com/fulcrumstudios/pooldeck/issues`
+- **Privacy Policy URL:** `https://pooldeck.fulcrumstudios.dev/privacy.html`
 
 ### Detailed Description
 ```text
@@ -37,7 +37,7 @@ Strict Privacy Guarantee:
 • Zero external servers, zero telemetry, zero analytics.
 • Zero access to browser cookies, passwords, API keys, or OAuth credentials.
 • Strictly read-only DOM text pattern matching on supported Google AI surfaces.
-• 100% open source (MIT License): https://github.com/fulcrumstudios/helm
+• 100% open source (MIT License): https://github.com/fulcrumstudios/pooldeck
 ```
 
 ## 3. Store Graphics & Screenshots (Exact `1280×800` Ready!)
@@ -57,7 +57,7 @@ Upload these ready-made zero-PII screenshots from the repo (`docs/screenshots/`)
   `Refreshes the extension toolbar badge percentage and countdown color once per minute inside the Manifest V3 service worker.`
 - **`scripting` + `optional_host_permissions` (`https://claude.ai/*`, `https://chatgpt.com/*`) justification:**
   `Strict opt-in only (not requested at install time). If a user explicitly enables Claude.ai or ChatGPT/Codex tracking from the toolbar popup, chrome.permissions.request grants read-only access and chrome.scripting.registerContentScripts attaches the local usage observer solely to capture 5-hour/weekly percentage counters. Revocable in one click.`
-- **Host permissions justification (`flow.google.com`, `labs.google`, `aistudio.google.com`, `gemini.google.com`, `jules.google`, `jules.google.com`, `notebooklm.google.com`, `helm.fulcrumstudios.dev`, `localhost`, `127.0.0.1`):**
+- **Host permissions justification (`flow.google.com`, `labs.google`, `aistudio.google.com`, `gemini.google.com`, `jules.google`, `jules.google.com`, `notebooklm.google.com`, `pooldeck.fulcrumstudios.dev`, `localhost`, `127.0.0.1`):**
   `Content scripts run strictly read-only text pattern matching on supported Google AI quota and billing pages and relay numeric balances locally via window.postMessage to the user's open PoolDeck dashboard tab. No data ever leaves the browser.`
 - **Remote Code Declaration:** `No, I am not using remote code.` (All JavaScript is locally bundled inside the `.zip`.)
 - **Data Usage Certification:**
@@ -67,7 +67,7 @@ Upload these ready-made zero-PII screenshots from the repo (`docs/screenshots/`)
 ## 5. Reviewer Testing Notes (Paste in "Notes for Review Team")
 ```text
 No login credentials are required to verify the extension's local architecture:
-1. Open https://helm.fulcrumstudios.dev/?demo=1 — PoolDeck loads immediately in interactive Demo Mode (zero sign-in required) and handshakes with pooldeck-bridge.js.
+1. Open https://pooldeck.fulcrumstudios.dev/?demo=1 — PoolDeck loads immediately in interactive Demo Mode (zero sign-in required) and handshakes with pooldeck-bridge.js.
 2. Click the PoolDeck toolbar icon to inspect the live dark mini-HUD populated from chrome.storage.local.
 3. Visiting any supported Google AI surface (flow.google.com, aistudio.google.com/billing, gemini.google.com, jules.google.com, notebooklm.google.com) triggers read-only DOM text parsing inside content-observer.js without making any network requests or reading cookies/tokens.
 ```

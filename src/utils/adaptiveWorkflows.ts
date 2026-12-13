@@ -528,7 +528,7 @@ export function buildCopyableCouncilPrompt(
   });
 
   return [
-    '# Helm Meta Coach — High-Effort Multi-Lab Workflow & Tool Research Brief',
+    '# PoolDeck Meta Coach — High-Effort Multi-Lab Workflow & Tool Research Brief',
     '',
     `Focus Topic: ${focusTopic || 'Audit current projects, design adaptive cross-lab workflows, and recommend newly released tools/models worth adopting.'}`,
     '',
@@ -721,7 +721,7 @@ export function buildLocalSynthesisCouncilSession(
             preferredModel: 'GPT-6.3-Astra',
             fallbackAgent: 'antigravity_gemini',
             action: 'Test the top candidate against one real project bottleneck and measure speed/quality gain.',
-            expectedOutput: 'Adopt / Keep Watching / Dismiss verdict in Helm Tool Radar',
+            expectedOutput: 'Adopt / Keep Watching / Dismiss verdict in PoolDeck Tool Radar',
           },
         ],
         learnedNotes: ['Keeps workflows adaptive as new AI tools drop every week.'],

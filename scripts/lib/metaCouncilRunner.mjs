@@ -1,5 +1,5 @@
 /**
- * High-Effort Multi-Lab Meta Coach Council Runner & Living Workflows Store for Helm.
+ * High-Effort Multi-Lab Meta Coach Council Runner & Living Workflows Store for PoolDeck.
  *
  * Brings in high-effort frontier models from each enabled user subscription:
  * - Google AI:        Gemini 4 Neon High  (`agy --print --model gemini-4-neon-high --sandbox`)
@@ -131,7 +131,7 @@ export async function readWorkflowsStore(filePath = getWorkflowsStorePath()) {
   }
 }
 
-export async function writeWorkflowsStore(patch, summary = 'Updated Helm living workflows', filePath = getWorkflowsStorePath()) {
+export async function writeWorkflowsStore(patch, summary = 'Updated PoolDeck living workflows', filePath = getWorkflowsStorePath()) {
   const cur = await readWorkflowsStore(filePath);
   const nowIso = new Date().toISOString();
   const nextSnapshots =
@@ -250,7 +250,7 @@ function extractJsonObject(rawText) {
 
 function buildSeatPrompt({ seatId, roleLabel, focusTopic, includeWebResearch, contextSummary }) {
   return [
-    `You are sitting on the Helm High-Effort Meta Coach Council as: ${roleLabel}.`,
+    `You are sitting on the PoolDeck High-Effort Meta Coach Council as: ${roleLabel}.`,
     `Focus topic: ${focusTopic || 'Audit current projects, design adaptive cross-lab workflows, and recommend newly released AI tools/models worth adopting.'}`,
     includeWebResearch
       ? 'Web search is enabled: scout any genuinely useful newly released models, CLIs, MCP servers, or agentic workflow techniques relevant to these projects.'
@@ -416,7 +416,7 @@ function normalizeSeatOutput(seatMeta, rawText, durationMs, quotaSourceNote) {
           title: wf.title.slice(0, 120),
           origin: 'council_designed',
           goal: String(wf.rationale || wf.title).slice(0, 320),
-          whenToUse: 'Designed by Helm High-Effort Meta Coach Council.',
+          whenToUse: 'Designed by PoolDeck High-Effort Meta Coach Council.',
           targetProjectTypes: ['all'],
           steps,
           learnedNotes: wf.learnedNote ? [String(wf.learnedNote).slice(0, 360)] : [],

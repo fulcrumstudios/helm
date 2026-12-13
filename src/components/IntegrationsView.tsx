@@ -191,10 +191,10 @@ export function IntegrationsView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `helm-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `pooldeck-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    onNotify('Exported Helm JSON backup.');
+    onNotify('Exported PoolDeck JSON backup.');
   };
 
   const handleImportBackupFile = (file: File | undefined) => {
@@ -205,7 +205,7 @@ export function IntegrationsView({
         if (typeof reader.result !== 'string') throw new Error('Could not read file.');
         const validated = validateDashboardBackup(reader.result);
         onImportBackup(validated);
-        onNotify('Restored Helm backup successfully.');
+        onNotify('Restored PoolDeck backup successfully.');
       } catch (err) {
         onNotify(err instanceof Error ? err.message : 'Invalid backup file.');
       }
@@ -666,7 +666,7 @@ export function IntegrationsView({
               ref={backupFileRef}
               id="backup-json-file"
               name="backupJsonFile"
-              aria-label="Import Helm JSON backup"
+              aria-label="Import PoolDeck JSON backup"
               type="file"
               accept=".json,application/json"
               className="hidden"

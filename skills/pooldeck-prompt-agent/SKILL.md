@@ -1,9 +1,9 @@
 ---
 name: pooldeck-prompt-agent
-description: Helm (formerly PoolDeck) Predictive Prompt Agent backed by `pooldeck-mcp`. Scans allowlisted projects (with Where-Left-Off handoff briefs & open decisions) and live multi-provider usage pools (Google AI + OpenAI Codex + Anthropic Claude) to surface grounded, ready-to-run prompt cards routed to the highest-surplus agent or creative pool.
+description: PoolDeck Predictive Prompt Agent backed by `pooldeck-mcp`. Scans allowlisted projects (with Where-Left-Off handoff briefs & open decisions) and live multi-provider usage pools (Google AI + OpenAI Codex + Anthropic Claude) to surface grounded, ready-to-run prompt cards routed to the highest-surplus agent or creative pool.
 ---
 
-# Helm Predictive Prompt Agent (`pooldeck-prompt-agent`)
+# PoolDeck Predictive Prompt Agent (`pooldeck-prompt-agent`)
 
 Surface **3 grounded, high-leverage Next Move prompt cards** across the user's projects — each paired with an expandable **Where It Left Off** brief, **Open Decisions**, and the best-fit agent from their open subscriptions.
 

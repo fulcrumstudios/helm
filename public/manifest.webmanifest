@@ -1,6 +1,6 @@
 {
-  "name": "Helm — Personal AI Command Center",
-  "short_name": "Helm",
+  "name": "PoolDeck — Personal AI Command Center",
+  "short_name": "PoolDeck",
   "description": "100% client-side AI command center steering your Google AI, OpenAI Codex, and Anthropic Claude subscriptions, Next Moves project prompts, and adaptive cross-lab workflows.",
   "start_url": "./",
   "scope": "./",

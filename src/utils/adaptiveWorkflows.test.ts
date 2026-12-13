@@ -10,7 +10,7 @@ import {
   shouldNudgeCouncil,
 } from './adaptiveWorkflows';
 
-describe('adaptiveWorkflows & High-Effort Multi-Lab Council (Helm v4.0)', () => {
+describe('adaptiveWorkflows & High-Effort Multi-Lab Council (PoolDeck v4.0)', () => {
   const now = new Date('2026-12-12T04:00:00Z');
 
   it('auto-adapts Living Workflows around disabled Codex/Claude pools and preserves preferred routing when enabled', () => {
@@ -111,7 +111,7 @@ describe('adaptiveWorkflows & High-Effort Multi-Lab Council (Helm v4.0)', () => 
       cardId: `c-${i}`,
       fingerprint: `fp-${i}`,
       projectId: 'demo_pooldeck',
-      projectName: 'Helm',
+      projectName: 'PoolDeck',
       at: new Date(now.getTime() - 1000 * (i + 1)).toISOString(),
       event: 'completed',
       archetype: 'regression_tests',

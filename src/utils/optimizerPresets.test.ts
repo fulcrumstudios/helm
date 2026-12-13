@@ -40,7 +40,7 @@ describe('optimizerPresets', () => {
       "fromPool": "Google Antigravity",
       "toPool": "Jules Coding Agent",
       "taskToShift": "Unit test expansion",
-      "repoTarget": "helm",
+      "repoTarget": "pooldeck",
       "whyItUnblocks": "Jules has a separate 24h pool.",
       "estimatedSavingsOrImpact": "Saves 40% of 5h quota"
     }
@@ -100,6 +100,6 @@ describe('optimizerPresets', () => {
     expect(sample.rebalanceMoves.length).toBeGreaterThanOrEqual(3);
     expect(sample.splitWorkflow.length).toBeGreaterThanOrEqual(4);
     expect(sample.weeklyActionPlan.length).toBeGreaterThanOrEqual(3);
-    expect(sample.rebalanceMoves[0].repoTarget).toBe('helm');
+    expect(sample.rebalanceMoves[0].repoTarget).toBe('pooldeck');
   });
 });

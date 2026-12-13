@@ -10,27 +10,27 @@ import {
 
 describe('projectLinks', () => {
   it('normalizes bare domains, strips trailing punctuation, and extracts multiple URLs from chat text', () => {
-    expect(normalizeDroppedUrl('github.com/fulcrumstudios/helm')).toBe(
-      'https://github.com/fulcrumstudios/helm'
+    expect(normalizeDroppedUrl('github.com/fulcrumstudios/pooldeck')).toBe(
+      'https://github.com/fulcrumstudios/pooldeck'
     );
-    expect(normalizeDroppedUrl('(https://helm.fulcrumstudios.dev/demo/).')).toBe(
-      'https://helm.fulcrumstudios.dev/demo/'
+    expect(normalizeDroppedUrl('(https://pooldeck.fulcrumstudios.dev/demo/).')).toBe(
+      'https://pooldeck.fulcrumstudios.dev/demo/'
     );
     expect(normalizeDroppedUrl('not a url at all')).toBeNull();
 
     const extracted = extractUrlsFromText(
-      'Check https://github.com/fulcrumstudios/helm, and https://fulcrumstudios.itch.io/tactics!'
+      'Check https://github.com/fulcrumstudios/pooldeck, and https://fulcrumstudios.itch.io/tactics!'
     );
     expect(extracted).toEqual([
-      'https://github.com/fulcrumstudios/helm',
+      'https://github.com/fulcrumstudios/pooldeck',
       'https://fulcrumstudios.itch.io/tactics',
     ]);
   });
 
   it('parses GitHub repo URLs while ignoring reserved non-repo GitHub paths', () => {
-    expect(parseGitHubRepoUrl('https://github.com/fulcrumstudios/helm/tree/main')).toEqual({
+    expect(parseGitHubRepoUrl('https://github.com/fulcrumstudios/pooldeck/tree/main')).toEqual({
       owner: 'fulcrumstudios',
-      repo: 'helm',
+      repo: 'pooldeck',
     });
     expect(parseGitHubRepoUrl('https://github.com/settings/tokens')).toBeNull();
     expect(parseGitHubRepoUrl('https://itch.io/games/free')).toBeNull();

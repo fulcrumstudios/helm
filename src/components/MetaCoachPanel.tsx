@@ -193,7 +193,7 @@ export function MetaCoachPanel({
       category: 'model',
       summary:
         newToolSummary.trim().slice(0, 180) ||
-        'Newly tracked AI tool or model added to Helm Tool Radar.',
+        'Newly tracked AI tool or model added to PoolDeck Tool Radar.',
       suggestedWorkflowImpact:
         newToolImpact.trim().slice(0, 200) ||
         'Evaluate on next High-Effort Council pass to slot into active workflows.',
@@ -202,13 +202,13 @@ export function MetaCoachPanel({
     setNewToolSummary('');
     setNewToolImpact('');
     setAddingTool(false);
-    onNotify(`Added "${newToolName.trim()}" to Helm Emerging Tool Radar.`);
+    onNotify(`Added "${newToolName.trim()}" to PoolDeck Emerging Tool Radar.`);
   };
 
   return (
     <section
       className="surface-card rounded-2xl p-4 sm:p-5 space-y-4 border border-violet-500/30"
-      aria-label="Helm Adaptive Meta Coach & Multi-Lab Workflow Council"
+      aria-label="PoolDeck Adaptive Meta Coach & Multi-Lab Workflow Council"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -517,7 +517,7 @@ export function MetaCoachPanel({
             </div>
           ) : (
             <div className="rounded-xl surface-elevated border border-hairline p-4 text-xs text-ink-secondary">
-              Click <strong>Run High-Effort Council</strong> to convene frontier models across your enabled subscriptions (<strong>Gemini 4 Neon High</strong>, <strong>GPT-6.3-Astra</strong>, and <strong>Claude Opus 5.5</strong>). With <code className="font-mono-tabular text-ink">npm run agy-bridge</code> running locally, they analyze your projects in parallel and propose living workflow upgrades; without the bridge, Helm generates an instant local synthesis plus a copyable research brief.
+              Click <strong>Run High-Effort Council</strong> to convene frontier models across your enabled subscriptions (<strong>Gemini 4 Neon High</strong>, <strong>GPT-6.3-Astra</strong>, and <strong>Claude Opus 5.5</strong>). With <code className="font-mono-tabular text-ink">npm run agy-bridge</code> running locally, they analyze your projects in parallel and propose living workflow upgrades; without the bridge, PoolDeck generates an instant local synthesis plus a copyable research brief.
             </div>
           )}
         </div>

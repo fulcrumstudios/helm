@@ -15,11 +15,11 @@ function makeGitHubProjectId(fullName: string): string {
 const DEMO_FALLBACK_PROJECTS: ProjectSignalBundle[] = [
   {
     projectId: 'demo_pooldeck',
-    name: 'Helm',
+    name: 'PoolDeck',
     source: 'github',
     language: 'TypeScript',
-    homepage: 'https://helm.fulcrumstudios.dev/',
-    htmlUrl: 'https://github.com/fulcrumstudios/helm',
+    homepage: 'https://pooldeck.fulcrumstudios.dev/',
+    htmlUrl: 'https://github.com/fulcrumstudios/pooldeck',
     isPublicFacing: true,
     lastCommitAt: new Date(Date.now() - 8 * 3600 * 1000).toISOString(),
     lastActiveAgent: 'antigravity',
@@ -44,7 +44,7 @@ const DEMO_FALLBACK_PROJECTS: ProjectSignalBundle[] = [
       whereLeftOff:
         'Shipped multi-provider usage pools (Google AI + Codex + Claude) and Next Moves predictive prompt cards; UI and tests are green on main.',
       activeBranch: 'main',
-      lastCommitSubject: 'feat: Helm multi-provider pools, Next Moves & Meta Coach Council',
+      lastCommitSubject: 'feat: PoolDeck multi-provider pools, Next Moves & Meta Coach Council',
       recentCommits: [
         { subject: 'feat: multi-provider Codex & Claude telemetry adapters', ageLabel: '8h ago' },
         { subject: 'fix: v6->v7 store migration & 360px mobile overflow', ageLabel: '14h ago' },
@@ -57,12 +57,12 @@ const DEMO_FALLBACK_PROJECTS: ProjectSignalBundle[] = [
       ],
       openDecisions: [
         {
-          id: 'helm-ext-v22',
+          id: 'pooldeck-ext-v22',
           question: 'Ship Chrome Extension v2.2 passive claude.ai & chatgpt.com observers next, or polish mobile PWA first?',
           optionsHint: 'Extension v2.2 next / Mobile PWA polish / Both sequentially',
         },
         {
-          id: 'helm-council-cadence',
+          id: 'pooldeck-council-cadence',
           question: 'Should the High-Effort Multi-Lab Council run purely on-demand or nudge after every 5 completed moves?',
           optionsHint: 'On-demand + 5-move nudge / Weekly digest / Manual only',
         },

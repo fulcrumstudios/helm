@@ -63,7 +63,7 @@ function buildPolishPayloadPrompt(
   });
 
   return [
-    'You are Helm Prompt Polisher. Tighten and sharpen the following Top 3 Next Move prompt cards so each prompt is crisp, concrete, immediately executable, and incorporates any user decision notes or Where-Left-Off context.',
+    'You are PoolDeck Prompt Polisher. Tighten and sharpen the following Top 3 Next Move prompt cards so each prompt is crisp, concrete, immediately executable, and incorporates any user decision notes or Where-Left-Off context.',
     'Rules:',
     '- Preserve EVERY exact `id` and do NOT change the assigned agent or invent non-existent file names.',
     '- Keep each `title` concise (<= 78 chars) and action-oriented.',

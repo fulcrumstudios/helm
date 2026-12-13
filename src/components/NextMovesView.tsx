@@ -151,7 +151,7 @@ export function NextMovesView({
   };
 
   return (
-    <div className="space-y-5" aria-label="Helm Predictive Next Moves">
+    <div className="space-y-5" aria-label="PoolDeck Predictive Next Moves">
       {/* Header & Live Surplus Pool Strip */}
       <section className="surface-card rounded-2xl p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">

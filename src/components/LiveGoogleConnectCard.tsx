@@ -95,7 +95,7 @@ export function LiveGoogleConnectCard({
   const [showManualFallbacks, setShowManualFallbacks] = useState(false);
 
   const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://helm.fulcrumstudios.dev';
+    typeof window !== 'undefined' ? window.location.origin : 'https://pooldeck.fulcrumstudios.dev';
 
   const handleSignInAndSync = async () => {
     setError(null);

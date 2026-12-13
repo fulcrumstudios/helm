@@ -1,9 +1,9 @@
 ---
 name: pooldeck-prompt-meta
-description: Helm (formerly PoolDeck) Adaptive Research & Workflow Architect Meta Coach. Researches newly released AI models/tools, convenes high-effort models across each user subscription (Gemini 4 Neon High, GPT-6.3-Astra, Claude Opus 5.5), designs and continuously updates Living Workflows & Tool Radar, and audits Next Moves outcomes with 1-click rollback.
+description: PoolDeck Adaptive Research & Workflow Architect Meta Coach. Researches newly released AI models/tools, convenes high-effort models across each user subscription (Gemini 4 Neon High, GPT-6.3-Astra, Claude Opus 5.5), designs and continuously updates Living Workflows & Tool Radar, and audits Next Moves outcomes with 1-click rollback.
 ---
 
-# Helm Adaptive Meta Coach & Multi-Lab Workflow Council (`pooldeck-prompt-meta`)
+# PoolDeck Adaptive Meta Coach & Multi-Lab Workflow Council (`pooldeck-prompt-meta`)
 
 Continuously research emerging AI capabilities, design & evolve the user's cross-lab **Living Workflows**, and tune **Next Moves** prompt quality using high-effort frontier models from each subscription the user owns.
 
