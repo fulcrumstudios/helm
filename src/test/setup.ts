@@ -1,40 +1,14 @@
 import '@testing-library/jest-dom';
 
-// Node 25+ exposes an experimental global `localStorage` getter that returns undefined
-// without `--localstorage-file`, overriding jsdom's Storage in Vitest. Provide a clean
-// in-memory Web Storage fallback when `localStorage.setItem` is unavailable.
-if (typeof globalThis.localStorage?.setItem !== 'function') {
-  const store = new Map<string, string>();
-  const memoryStorage: Storage = {
-    get length() {
-      return store.size;
-    },
-    clear() {
-      store.clear();
-    },
-    getItem(key: string) {
-      return store.has(String(key)) ? (store.get(String(key)) ?? null) : null;
-    },
-    key(index: number) {
-      return Array.from(store.keys())[index] ?? null;
-    },
-    removeItem(key: string) {
-      store.delete(String(key));
-    },
-    setItem(key: string, value: string) {
-      store.set(String(key), String(value));
-    },
+if (typeof globalThis.localStorage === 'undefined' || typeof globalThis.localStorage.setItem !== 'function') {
+  const mem = new Map<string, string>();
+  const storage: Storage = {
+    get length() { return mem.size; },
+    clear: () => mem.clear(),
+    getItem: (k) => (mem.has(k) ? mem.get(k)! : null),
+    key: (i) => Array.from(mem.keys())[i] ?? null,
+    removeItem: (k) => { mem.delete(k); },
+    setItem: (k, v) => { mem.set(k, String(v)); },
   };
-  Object.defineProperty(globalThis, 'localStorage', {
-    value: memoryStorage,
-    configurable: true,
-    writable: true,
-  });
-  if (typeof window !== 'undefined') {
-    Object.defineProperty(window, 'localStorage', {
-      value: memoryStorage,
-      configurable: true,
-      writable: true,
-    });
-  }
+  Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true, writable: true });
 }

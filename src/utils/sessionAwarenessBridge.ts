@@ -1,8 +1,7 @@
 import { PLAN_TIERS } from '../data/plans';
 import type { DashboardState, ExternalSubscriptionConfig, PlanTierId } from '../types/dashboard';
-import { DEFAULT_AGY_BRIDGE_URL, resolveLocalBridgeBase } from './agyUsageParser';
-import { syncLocalBridgeTelemetry } from './bridgeTelemetry';
 import { computeCreditSummary } from './creditLedger';
+import { DEFAULT_AGY_BRIDGE_URL, resolveLocalBridgeBase, syncLocalBridgeTelemetry } from './localBridge';
 
 export type SessionClientId = 'antigravity' | 'claude' | 'cursor' | 'gemini-cli' | 'codex';
 
@@ -235,9 +234,20 @@ export function buildClientSideSessionBriefPreview(
     lines.push(`- Research / Chat / Audio: Gemini App (${tier.contextWindowLabel}, Deep Research, Lyria)`);
   }
 
-  const nlmNote = tier.notebookLmCinematicVideo
-    ? `up to ${tier.notebookLmMaxSources} sources, Audio & Cinematic Video Overviews`
-    : `up to ${tier.notebookLmMaxSources} sources, Audio Overviews`;
+  const nlmSources =
+    tier.id === 'ai_ultra_20x'
+      ? 600
+      : tier.id === 'ai_ultra_5x'
+        ? 500
+        : tier.id === 'ai_pro'
+          ? 300
+          : tier.id === 'ai_plus'
+            ? 100
+            : 50;
+  const nlmNote =
+    tier.id === 'ai_ultra_20x' || tier.id === 'ai_ultra_5x'
+      ? `up to ${nlmSources} sources, Audio & Cinematic Video Overviews`
+      : `up to ${nlmSources} sources, Audio Overviews`;
   lines.push(`- Grounded Docs & Synthesis: NotebookLM (${nlmNote})`);
 
   const agy = pools['antigravity'];
