@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { getTierCapabilitySpec } from './sessionBrief.mjs';
 
 const RULES_PATH = new URL('../../src/data/routingRules.json', import.meta.url);
 const ROUTING_CONFIG = JSON.parse(fs.readFileSync(RULES_PATH, 'utf8'));
@@ -21,6 +22,26 @@ const DEFAULT_POOL_META = {
     unit: '%',
     primaryRemainingPct: 100,
     weeklyRemainingPct: 100,
+  },
+  'openai-codex': {
+    name: 'OpenAI Codex · GPT-6.3-Astra',
+    shortName: 'Codex Astra',
+    metering: 'dual_percent',
+    officialUrl: 'https://chatgpt.com/codex/settings/usage',
+    unit: '%',
+    primaryRemainingPct: 100,
+    weeklyRemainingPct: 100,
+    optionalSubscription: true,
+  },
+  'claude-code': {
+    name: 'Claude Code · Anthropic Direct',
+    shortName: 'Claude Code',
+    metering: 'dual_percent',
+    officialUrl: 'https://claude.ai/settings/usage',
+    unit: '%',
+    primaryRemainingPct: 100,
+    weeklyRemainingPct: 100,
+    optionalSubscription: true,
   },
   'gemini-app': {
     name: 'Gemini App & Web',
@@ -96,15 +117,50 @@ const DEFAULT_POOL_META = {
   },
 };
 
+function getTierDefaultLimits(state, poolId) {
+  const tier = getTierCapabilitySpec(state?.selectedTier);
+  if (!tier) return null;
+  if (poolId === 'google-flow') return { limit: tier.flowMonthlyCredits };
+  if (poolId === 'google-colab') return { limit: tier.colabDefaultCu };
+  if (poolId === 'jules') return { limit: tier.julesDailyTasks };
+  if (poolId === 'notebooklm') return { limit: tier.notebookLmAudioDailyApprox };
+  if (poolId === 'gemini-cli') return { limit: tier.geminiCliDailyRequests };
+  if (poolId === 'cloud-credits') return { limit: tier.cloudMonthlyCreditUsd };
+  if (poolId === 'google-one-storage') return { limit: tier.storageGb };
+  return null;
+}
+
 export function getMergedPool(state, poolId) {
   const base = DEFAULT_POOL_META[poolId];
   const stored = state?.pools?.[poolId];
   if (!base && !stored) return null;
+
+  const tierPatch = getTierDefaultLimits(state, poolId);
+  const ext = state?.externalSubscriptions;
+  let defaultVisible = true;
+  if (poolId === 'openai-codex') {
+    defaultVisible =
+      typeof ext?.codexEnabled === 'boolean'
+        ? ext.codexEnabled
+        : Boolean(stored?.visible === true || stored?.verifiedSource === 'codex_local_live');
+  } else if (poolId === 'claude-code') {
+    defaultVisible =
+      typeof ext?.claudeEnabled === 'boolean'
+        ? ext.claudeEnabled
+        : Boolean(stored?.visible === true || stored?.verifiedSource === 'claude_local_activity');
+  }
+
   return {
     id: poolId,
-    visible: true,
     ...(base || {}),
+    ...(tierPatch || {}),
     ...(stored || {}),
+    visible:
+      poolId === 'openai-codex' || poolId === 'claude-code'
+        ? defaultVisible
+        : stored?.visible !== undefined
+          ? stored.visible
+          : defaultVisible,
   };
 }
 

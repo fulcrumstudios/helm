@@ -9,6 +9,11 @@ import {
 } from './agyUsageParser';
 import { clearBridgePoolFlags, syncLocalBridgeTelemetry } from './bridgeTelemetry';
 import {
+  fetchSessionAwarenessStatusFromBridge,
+  installSessionAwarenessViaBridge,
+  uninstallSessionAwarenessViaBridge,
+} from './sessionAwarenessBridge';
+import {
   fetchMultiProviderUsageFromBridge,
   postOutcomeEventToBridge,
   runHighEffortCouncilViaBridge,
@@ -70,6 +75,9 @@ describe('bridge fetch helpers never contact non-loopback URLs', () => {
     ).toBeNull();
     expect(await syncLocalBridgeTelemetry(state, evil)).toBeNull();
     expect(await clearBridgePoolFlags(['cloud-credits'], evil)).toBe(false);
+    expect(await fetchSessionAwarenessStatusFromBridge(evil)).toBeNull();
+    expect(await installSessionAwarenessViaBridge(state, { bridgeUrl: evil })).toBeNull();
+    expect(await uninstallSessionAwarenessViaBridge({ bridgeUrl: evil })).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

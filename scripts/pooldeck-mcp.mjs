@@ -43,6 +43,7 @@ import {
   readWorkflowsStore,
   writeWorkflowsStore,
 } from './lib/metaCouncilRunner.mjs';
+import { buildSessionBrief } from './lib/sessionBrief.mjs';
 
 const SERVER_INFO = {
   name: 'pooldeck-mcp',
@@ -247,6 +248,12 @@ const RESOURCES = [
     description: 'Available multi-pool workflow recipe identifiers and step counts.',
     mimeType: 'application/json',
   },
+  {
+    uri: 'pooldeck://session-brief',
+    name: 'PoolDeck Session Capability Brief',
+    description: 'Compact summary of the better tools and quotas already included in this user\'s AI plan(s).',
+    mimeType: 'text/plain',
+  },
 ];
 
 async function loadEffectiveState(refreshAgy = true) {
@@ -308,12 +315,16 @@ function buildStatusSummary(state, agyStatus) {
     };
   }
 
+  const brief = buildSessionBrief(state);
+
   return {
     selectedTier: state.selectedTier,
+    tierConfigured: brief.tierConfigured,
     billingDayOfMonth: state.billingDayOfMonth,
     agyTelemetrySource: agyStatus,
     stateFile: getTelemetryStatePath(),
     stateUpdatedAt: state.updatedAt,
+    sessionBrief: brief.text,
     pools,
     reminders: computeClaimRemindersForMcp(state),
   };
@@ -681,6 +692,8 @@ async function handleRequest(req) {
 
   try {
     if (method === 'initialize') {
+      const state = await readTelemetryState();
+      const brief = buildSessionBrief(state);
       sendMessage({
         jsonrpc: '2.0',
         id,
@@ -690,6 +703,7 @@ async function handleRequest(req) {
               ? params.protocolVersion
               : PROTOCOL_VERSION,
           serverInfo: SERVER_INFO,
+          instructions: brief.text,
           capabilities: {
             tools: { listChanged: false },
             resources: { subscribe: false, listChanged: false },
@@ -749,6 +763,24 @@ async function handleRequest(req) {
                 uri,
                 mimeType: 'application/json',
                 text: JSON.stringify({ recipes: listRecipesMeta() }, null, 2),
+              },
+            ],
+          },
+        });
+        return;
+      }
+      if (uri === 'pooldeck://session-brief') {
+        const state = await readTelemetryState();
+        const brief = buildSessionBrief(state);
+        sendMessage({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            contents: [
+              {
+                uri,
+                mimeType: 'text/plain',
+                text: brief.text,
               },
             ],
           },

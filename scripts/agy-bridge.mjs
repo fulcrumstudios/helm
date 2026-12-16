@@ -85,6 +85,7 @@ let providersMod = null;
 let scannerMod = null;
 let metaMod = null;
 let councilMod = null;
+let sessionAwarenessMod = null;
 try {
   providersMod = await import('./providers/normalize.mjs');
 } catch {
@@ -104,6 +105,11 @@ try {
   councilMod = await import('./lib/metaCouncilRunner.mjs');
 } catch {
   councilMod = null;
+}
+try {
+  sessionAwarenessMod = await import('./lib/sessionAwarenessInstaller.mjs');
+} catch {
+  sessionAwarenessMod = null;
 }
 
 const HOST = '127.0.0.1';
@@ -328,6 +334,7 @@ const server = http.createServer(async (req, res) => {
           ...(scannerMod ? ['project-signals'] : []),
           ...(metaMod ? ['prompt-outcomes', 'meta-review'] : []),
           ...(councilMod ? ['meta-council', 'living-workflows'] : []),
+          ...(sessionAwarenessMod ? ['session-awareness'] : []),
         ],
       },
       origin
@@ -575,6 +582,97 @@ const server = http.createServer(async (req, res) => {
       writeJson(res, 200, result, origin);
     } catch (err) {
       writeJson(res, 400, { error: err instanceof Error ? err.message : 'Workflow rollback failed.' }, origin);
+    }
+    return;
+  }
+
+  if (req.method === 'GET' && pathname === '/session-awareness/status') {
+    if (!sessionAwarenessMod) {
+      writeJson(
+        res,
+        501,
+        { error: '1-click Session Awareness requires full repo bridge (`npm run agy-bridge`) or running the 1-line setup CLI.' },
+        origin
+      );
+      return;
+    }
+    try {
+      const status = await sessionAwarenessMod.inspectSessionAwareness();
+      writeJson(res, 200, status, origin);
+    } catch (err) {
+      writeJson(
+        res,
+        500,
+        { error: err instanceof Error ? err.message : 'Unable to inspect session awareness status.' },
+        origin
+      );
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && pathname === '/session-awareness/install') {
+    if (!sessionAwarenessMod) {
+      writeJson(
+        res,
+        501,
+        { error: '1-click Session Awareness requires full repo bridge (`npm run agy-bridge`) or running the 1-line setup CLI.' },
+        origin
+      );
+      return;
+    }
+    const contentType = String(req.headers['content-type'] || '').toLowerCase();
+    if (!contentType.includes('application/json')) {
+      writeJson(res, 415, { error: 'Content-Type must be application/json.' }, origin);
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      // Strictly allowlist client IDs and sanitized plan fields — never accept file paths or shell commands
+      const clients = Array.isArray(body.clients) ? body.clients : undefined;
+      const resPayload = await sessionAwarenessMod.installSessionAwareness({
+        clients,
+        selectedTier: typeof body.selectedTier === 'string' ? body.selectedTier : undefined,
+        billingDayOfMonth:
+          typeof body.billingDayOfMonth === 'number' ? body.billingDayOfMonth : undefined,
+        externalSubscriptions:
+          body.externalSubscriptions && typeof body.externalSubscriptions === 'object'
+            ? body.externalSubscriptions
+            : undefined,
+      });
+      writeJson(res, resPayload.ok ? 200 : 207, resPayload, origin);
+    } catch (err) {
+      writeJson(
+        res,
+        400,
+        { error: err instanceof Error ? err.message : 'Failed to install session awareness.' },
+        origin
+      );
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && pathname === '/session-awareness/uninstall') {
+    if (!sessionAwarenessMod) {
+      writeJson(res, 501, { error: 'Session Awareness uninstall requires full repo bridge.' }, origin);
+      return;
+    }
+    const contentType = String(req.headers['content-type'] || '').toLowerCase();
+    if (!contentType.includes('application/json')) {
+      writeJson(res, 415, { error: 'Content-Type must be application/json.' }, origin);
+      return;
+    }
+    try {
+      const body = await readJsonBody(req);
+      const clients = Array.isArray(body.clients) ? body.clients : undefined;
+      const resPayload = await sessionAwarenessMod.uninstallSessionAwareness({ clients });
+      writeJson(res, 200, resPayload, origin);
+    } catch (err) {
+      writeJson(
+        res,
+        400,
+        { error: err instanceof Error ? err.message : 'Failed to remove session awareness.' },
+        origin
+      );
     }
     return;
   }

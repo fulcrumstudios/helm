@@ -17,6 +17,7 @@ import {
   Sun,
   Wand2,
   X,
+  Zap,
 } from 'lucide-react';
 import { CycleRadar } from './components/CycleRadar';
 import { FeatureFinder } from './components/FeatureFinder';
@@ -42,6 +43,13 @@ import {
   probeAndFetchLiveAgyUsage,
 } from './utils/agyUsageParser';
 import { clearBridgePoolFlags, syncLocalBridgeTelemetry } from './utils/bridgeTelemetry';
+import {
+  fetchSessionAwarenessStatusFromBridge,
+  installSessionAwarenessViaBridge,
+  uninstallSessionAwarenessViaBridge,
+  type SessionAwarenessStatus,
+  type SessionClientId,
+} from './utils/sessionAwarenessBridge';
 import {
   broadcastSummaryToExtension,
   requestExtensionSyncNow,
@@ -128,6 +136,11 @@ export default function App() {
   const [selectedFeature, setSelectedFeature] = useState<FeatureRoutingEntry | null>(null);
   const [filterDeckToFeature, setFilterDeckToFeature] = useState(false);
   const [balanceBannerDismissed, setBalanceBannerDismissed] = useState(false);
+  const [sessionBannerDismissed, setSessionBannerDismissed] = useState(false);
+  const [justOnboarded, setJustOnboarded] = useState(false);
+  const [sessionAwarenessStatus, setSessionAwarenessStatus] =
+    useState<SessionAwarenessStatus | null>(null);
+  const [installingSessionAwareness, setInstallingSessionAwareness] = useState(false);
   const [highlightedPoolId, setHighlightedPoolId] = useState<string | null>(null);
   const [planModalOpen, setPlanModalOpen] = useState(false);
   const [quickLogOpen, setQuickLogOpen] = useState(false);
@@ -146,6 +159,67 @@ export default function App() {
   const showToast = (message: string, undo?: () => void) => {
     setToast({ message, undo });
   };
+
+  const handleRefreshSessionAwareness = async () => {
+    const status = await fetchSessionAwarenessStatusFromBridge(
+      useDashboardStore.getState().agySyncConfig?.bridgeUrl
+    );
+    setSessionAwarenessStatus((prev) => (status === null && prev === null ? prev : status));
+  };
+
+  const handleInstallSessionAwareness = async (clients?: SessionClientId[]) => {
+    setInstallingSessionAwareness(true);
+    try {
+      const latest = useDashboardStore.getState();
+      const res = await installSessionAwarenessViaBridge(latest, {
+        clients,
+        bridgeUrl: latest.agySyncConfig?.bridgeUrl,
+      });
+      if (!res) {
+        setActiveTab('integrations');
+        showToast(
+          'Local bridge offline — copy the 1-line setup command or run `npm run agy-bridge` in Integrations & Data.'
+        );
+        return;
+      }
+      setSessionAwarenessStatus(res.status);
+      const count = res.installedClients?.length ?? 0;
+      const tierLabel = PLAN_TIERS[latest.selectedTier]?.shortName ?? latest.selectedTier;
+      if (res.ok) {
+        showToast(
+          `Sessions are now aware of your ${tierLabel} tools (${res.installedClients?.join(', ') || `${count} client(s)`})! Start a new session to see it live.`
+        );
+      } else {
+        const failed = res.results.filter((r) => !r.ok).map((r) => `${r.client}: ${r.error}`);
+        showToast(`Partially wired (${count} ok). Issues: ${failed.join(' · ')}`);
+      }
+    } finally {
+      setInstallingSessionAwareness(false);
+    }
+  };
+
+  const handleUninstallSessionAwareness = async (clients?: SessionClientId[]) => {
+    setInstallingSessionAwareness(true);
+    try {
+      const res = await uninstallSessionAwarenessViaBridge({
+        clients,
+        bridgeUrl: useDashboardStore.getState().agySyncConfig?.bridgeUrl,
+      });
+      if (!res) {
+        showToast('Local bridge offline — run `npm run setup-sessions -- --uninstall` to remove.');
+        return;
+      }
+      setSessionAwarenessStatus(res.status);
+      showToast('Removed PoolDeck SessionStart hooks, MCP entries, and skills cleanly.');
+    } finally {
+      setInstallingSessionAwareness(false);
+    }
+  };
+
+  // Silent loopback probe on startup so Pool Deck can offer true 1-click Session Awareness when bridge is running
+  useEffect(() => {
+    void handleRefreshSessionAwareness();
+  }, []);
 
   const handleRefreshPool = async (poolId: string) => {
     const currentNow = new Date();
@@ -1001,6 +1075,70 @@ export default function App() {
                 />
               )}
 
+              {/* 1-Click Session Awareness Strip (shown when bridge detects unwired clients or right after onboarding) */}
+              {!sessionBannerDismissed &&
+                ((sessionAwarenessStatus?.ok &&
+                  sessionAwarenessStatus.detectedCount > 0 &&
+                  !sessionAwarenessStatus.allDetectedAware) ||
+                  (justOnboarded && !sessionAwarenessStatus?.allDetectedAware)) && (
+                  <div className="rounded-2xl border border-violet-500/35 bg-violet-500/10 px-4 py-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white shrink-0">
+                        <Zap className="h-2.5 w-2.5" />
+                        Session Awareness
+                      </span>
+                      <span className="text-ink truncate">
+                        Make{' '}
+                        <strong className="font-semibold">
+                          {(() => {
+                            const unwired =
+                              sessionAwarenessStatus?.clients
+                                .filter((c) => c.detected && !c.aware)
+                                .map((c) => c.name) ?? [];
+                            if (unwired.length === 0) return 'your AI coding sessions';
+                            if (unwired.length <= 2) return unwired.join(' & ');
+                            return `${unwired.slice(0, 2).join(', ')} + ${unwired.length - 2} more`;
+                          })()}
+                        </strong>{' '}
+                        aware of your <strong>{tierSpec.shortName}</strong> tools at Turn 0.
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {sessionAwarenessStatus?.ok ? (
+                        <button
+                          type="button"
+                          disabled={installingSessionAwareness}
+                          onClick={() => void handleInstallSessionAwareness()}
+                          className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-violet-500 disabled:opacity-50 cursor-pointer"
+                        >
+                          {installingSessionAwareness ? (
+                            <RefreshCw className="h-3 w-3 animate-spin" />
+                          ) : (
+                            <Zap className="h-3 w-3" />
+                          )}
+                          {installingSessionAwareness ? 'Wiring...' : 'Make Sessions Aware (1 Click)'}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('integrations')}
+                          className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-violet-500 cursor-pointer"
+                        >
+                          1-Click Setup →
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        aria-label="Dismiss session awareness banner"
+                        onClick={() => setSessionBannerDismissed(true)}
+                        className="rounded-lg p-1 text-ink-muted hover:text-ink cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
               {/* Understated 1-Line Next Moves Opportunity Strip (keeps Pool Deck pristine!) */}
               {nextMovesPreview.topCards.length > 0 && (
                 <button
@@ -1369,6 +1507,11 @@ export default function App() {
                   }}
                   onSyncMultiProvider={handleSyncMultiProviderAndProjects}
                   syncingMultiProvider={syncingMultiProvider}
+                  sessionAwarenessStatus={sessionAwarenessStatus}
+                  installingSessionAwareness={installingSessionAwareness}
+                  onRefreshSessionAwareness={handleRefreshSessionAwareness}
+                  onInstallSessionAwareness={handleInstallSessionAwareness}
+                  onUninstallSessionAwareness={handleUninstallSessionAwareness}
                   onSyncLocalHub={async () => {
                     const merged = await syncLocalBridgeTelemetry(
                       useDashboardStore.getState(),
@@ -1438,6 +1581,7 @@ export default function App() {
         initialBillingDay={store.billingDayOfMonth}
         initialFamilySharing={store.familySharingEnabled}
         onConfirm={({ tierId, billingDayOfMonth, familySharingEnabled, preserveUsage }) => {
+          const wasFreshOnboarding = !store.onboarded;
           store.selectTier(tierId, {
             preserveUsage,
             completeOnboarding: true,
@@ -1445,7 +1589,20 @@ export default function App() {
             familySharingEnabled,
           });
           setPlanModalOpen(false);
-          showToast(`Active plan set to ${PLAN_TIERS[tierId].name}.`);
+          if (wasFreshOnboarding) {
+            setJustOnboarded(true);
+            setSessionBannerDismissed(false);
+          }
+          // Mirror the newly chosen tier to local bridge if online so sessions see the update immediately
+          void syncLocalBridgeTelemetry(
+            useDashboardStore.getState(),
+            useDashboardStore.getState().agySyncConfig?.bridgeUrl
+          ).then(() => handleRefreshSessionAwareness());
+          showToast(
+            wasFreshOnboarding
+              ? `Active plan set to ${PLAN_TIERS[tierId].name}. Click "Make Sessions Aware" to teach your AI sessions your plan tools!`
+              : `Active plan set to ${PLAN_TIERS[tierId].name}.`
+          );
         }}
         onLoadDemo={() => {
           store.loadDemoProfile();

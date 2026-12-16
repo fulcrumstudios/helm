@@ -33,6 +33,7 @@ import { ExtensionCompanionCard } from './ExtensionCompanionCard';
 import { LiveGoogleConnectCard } from './LiveGoogleConnectCard';
 import { McpServerCard } from './McpServerCard';
 import { detectUnverifiedDashboardGaps } from '../utils/geminiSelfAudit';
+import type { SessionAwarenessStatus, SessionClientId } from '../utils/sessionAwarenessBridge';
 
 const BUILTIN_SAMPLE_CSV = `Service description,SKU description,Usage start date,Cost ($),Discounts ($),Promotions & others ($),Subtotal ($)
 Generative Language API,Gemini 4 Neon Input Tokens,2026-12-01,18.40,0.00,-18.40,0.00
@@ -85,6 +86,11 @@ interface IntegrationsViewProps {
   extensionConnected: boolean;
   onRequestExtensionSync: () => void;
   onSyncLocalHub: () => Promise<void>;
+  sessionAwarenessStatus: SessionAwarenessStatus | null;
+  installingSessionAwareness: boolean;
+  onRefreshSessionAwareness: () => Promise<void>;
+  onInstallSessionAwareness: (clients?: SessionClientId[]) => Promise<void>;
+  onUninstallSessionAwareness: (clients?: SessionClientId[]) => Promise<void>;
   onUpdateExternalSubscriptions: (patch: Partial<ExternalSubscriptionConfig>) => void;
   onSyncMultiProvider: () => Promise<void>;
   syncingMultiProvider?: boolean;
@@ -117,6 +123,11 @@ export function IntegrationsView({
   extensionConnected,
   onRequestExtensionSync,
   onSyncLocalHub,
+  sessionAwarenessStatus,
+  installingSessionAwareness,
+  onRefreshSessionAwareness,
+  onInstallSessionAwareness,
+  onUninstallSessionAwareness,
   onUpdateExternalSubscriptions,
   onSyncMultiProvider,
   syncingMultiProvider = false,
@@ -226,6 +237,20 @@ export function IntegrationsView({
         </div>
       </div>
 
+      {/* One-Click Session Awareness (MCP + SessionStart Hook + Skills) */}
+      <McpServerCard
+        state={state}
+        now={now}
+        activeFlagCount={Object.values(state.poolFlags ?? {}).filter((f) => f.depleted).length}
+        sessionAwarenessStatus={sessionAwarenessStatus}
+        installingSessionAwareness={installingSessionAwareness}
+        onRefreshSessionAwareness={onRefreshSessionAwareness}
+        onInstallSessionAwareness={onInstallSessionAwareness}
+        onUninstallSessionAwareness={onUninstallSessionAwareness}
+        onSyncNow={onSyncLocalHub}
+        onNotify={onNotify}
+      />
+
       {/* Live Antigravity CLI Bridge + Paste + Phone Screenshot Sync */}
       <AntigravityLiveSyncCard
         agyConfig={state.agySyncConfig}
@@ -289,14 +314,6 @@ export function IntegrationsView({
         lastSyncedAt={state.extensionLastSyncedAt}
         now={now}
         onRequestSync={onRequestExtensionSync}
-        onNotify={onNotify}
-      />
-
-      {/* Local MCP Server (pooldeck-mcp) */}
-      <McpServerCard
-        bridgeUrl={state.agySyncConfig?.bridgeUrl ?? ''}
-        activeFlagCount={Object.values(state.poolFlags ?? {}).filter((f) => f.depleted).length}
-        onSyncNow={onSyncLocalHub}
         onNotify={onNotify}
       />
 

@@ -68,10 +68,11 @@ export async function collectMultiProviderTelemetry({
   codexHome,
   claudeHome,
 } = {}) {
+  const skipLocalProviders = process.env.POOLDECK_DISABLE_LOCAL_PROVIDERS === '1';
   const [agyRes, codex, claude] = await Promise.all([
     refreshAgy ? tryFetchLiveAgyPools() : Promise.resolve({ live: false, poolsPatch: null, note: 'cached' }),
-    readCodexTelemetry({ codexHome }),
-    readClaudeTelemetry({ claudeHome }),
+    skipLocalProviders ? Promise.resolve(null) : readCodexTelemetry({ codexHome }),
+    skipLocalProviders ? Promise.resolve(null) : readClaudeTelemetry({ claudeHome }),
   ]);
 
   const poolsPatch = {

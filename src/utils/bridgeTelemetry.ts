@@ -6,8 +6,15 @@ import { computeCreditSummary } from './creditLedger';
 export interface LocalBridgeTelemetryState {
   schemaVersion: number;
   updatedAt: string | null;
+  tierConfigured?: boolean;
   selectedTier: string;
   billingDayOfMonth: number;
+  externalSubscriptions?: {
+    claudeEnabled: boolean;
+    claudeTier: 'pro' | 'max_5x' | 'max_20x';
+    codexEnabled: boolean;
+    codexTier: 'plus' | 'pro';
+  };
   pools: Record<
     string,
     {
@@ -85,8 +92,17 @@ export function buildSanitizedBridgeSnapshot(
   return {
     schemaVersion: 2,
     updatedAt: now.toISOString(),
+    tierConfigured: Boolean(state.onboarded),
     selectedTier: state.selectedTier,
     billingDayOfMonth: state.billingDayOfMonth,
+    externalSubscriptions: state.externalSubscriptions
+      ? {
+          claudeEnabled: Boolean(state.externalSubscriptions.claudeEnabled),
+          claudeTier: state.externalSubscriptions.claudeTier,
+          codexEnabled: Boolean(state.externalSubscriptions.codexEnabled),
+          codexTier: state.externalSubscriptions.codexTier,
+        }
+      : undefined,
     pools,
     creditVault: {
       activeBalanceUsd: vault.activeBalanceUsd,
